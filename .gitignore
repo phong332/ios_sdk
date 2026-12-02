@@ -1,0 +1,13 @@
+# Python artifacts & local client state
+__pycache__/
+*.py[cod]
+MockBackendServer/.client_userdefaults.json
+
+# macOS / Xcode / SwiftPM build artifacts
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BDSDKConfigURL</key>
+	<string>http://127.0.0.1:8787/api/v1/sky-mobi-config</string>
+	<key>BDSDKStatsURL</key>
+	<string>http://127.0.0.1:8787/api/v1/sky-mobi-stats/data</string>
+	<key>SKYSDKBaseURL</key>
+	<string>http://127.0.0.1:8787</string>
+	<key>SKYSDKMatomoURL</key>
+	<string>http://127.0.0.1:8787/matomo.php</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Local BDSDK &amp; SKYSDK Demo Analytics Verification</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

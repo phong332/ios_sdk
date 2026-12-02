@@ -1,0 +1,101 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios12.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name BDSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import Foundation
+import Swift
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@objc(BDSDKState) public enum BDSDKState : Swift.Int {
+  case idle
+  case loadingConfig
+  case waitingToStart
+  case running
+  case disabled
+  case failed
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc(BDSDKGameCenterEvent) public enum BDSDKGameCenterEvent : Swift.Int {
+  case opened
+  case closed
+  case failed
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public typealias BDSDKInitializationCompletion = (BDSDK.BDSDKConfiguration?, Foundation.NSError?) -> Swift.Void
+public typealias BDSDKGameCenterCallback = (BDSDK.BDSDKGameCenterEvent, Foundation.NSError?) -> Swift.Void
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objcMembers final public class BDSDKManager : ObjectiveC.NSObject {
+  @objc public static let shared: BDSDK.BDSDKManager
+  @objc public static let sdkVersion: Swift.String
+  @objc final public var state: BDSDK.BDSDKState {
+    get
+  }
+  @objc final public var configuration: BDSDK.BDSDKConfiguration? {
+    get
+  }
+  @objc override convenience dynamic public init()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(initializeWithLaunchOptions:completion:) final public func initialize(launchOptions: [UIKit.UIApplication.LaunchOptionsKey : Any]?, completion: BDSDK.BDSDKInitializationCompletion? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(openGameCenterFromViewController:callback:) final public func openGameCenter(from viewController: UIKit.UIViewController, callback: BDSDK.BDSDKGameCenterCallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(openGameCenterWithCallback:) final public func openGameCenter(callback: BDSDK.BDSDKGameCenterCallback? = nil)
+  #endif
+  @discardableResult
+  @objc(handleAttributionURL:) final public func handleAttribution(url: Foundation.URL) -> Swift.Bool
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class BDSDKConfiguration : ObjectiveC.NSObject {
+  @objc final public let sdkEnabled: Swift.Bool
+  @objc final public let startDelay: Foundation.TimeInterval
+  @objc final public let activationDay: Swift.Int
+  @objc final public let activationLevel: Swift.Int
+  @objc final public let skyAppID: Swift.String
+  @objc final public let skySiteID: Swift.String
+  @objc final public let gameCenterURL: Foundation.URL?
+  @objc final public let rawValues: [Swift.String : Any]
+  @objc deinit
+}
+@objc(BDSDKErrorCode) public enum BDSDKErrorCode : Swift.Int {
+  case invalidAppID = 1001
+  case invalidEndpoint = 1002
+  case network = 1003
+  case invalidResponse = 1004
+  case notInitialized = 1005
+  case gameCenterUnavailable = 1006
+  case presentationFailed = 1007
+  case initializationDisabled = 1008
+  case activationDayNotReached = 1009
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+extension BDSDK.BDSDKState : Swift.Equatable {}
+extension BDSDK.BDSDKState : Swift.Hashable {}
+extension BDSDK.BDSDKState : Swift.RawRepresentable {}
+extension BDSDK.BDSDKGameCenterEvent : Swift.Equatable {}
+extension BDSDK.BDSDKGameCenterEvent : Swift.Hashable {}
+extension BDSDK.BDSDKGameCenterEvent : Swift.RawRepresentable {}
+extension BDSDK.BDSDKErrorCode : Swift.Equatable {}
+extension BDSDK.BDSDKErrorCode : Swift.Hashable {}
+extension BDSDK.BDSDKErrorCode : Swift.RawRepresentable {}

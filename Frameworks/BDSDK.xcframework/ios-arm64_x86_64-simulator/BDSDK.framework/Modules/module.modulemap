@@ -1,0 +1,4 @@
+framework module BDSDK {
+  header "BDSDK-Swift.h"
+  requires objc
+}

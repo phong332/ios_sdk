@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BDSDK & SKYSDK — Visual Reverse Engineering & Deep Forensics Demo Center</title>
+  <style>
+    :root {
+      --bg-0: #070b14;
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --bg-3: #334155;
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --blue: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-0);
+      color: var(--text-0);
+      line-height: 1.45;
+    }
+    code, pre, .mono {
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #172036 100%);
+      border-bottom: 1px solid var(--bg-3);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-blue { background: rgba(56, 189, 248, 0.14); color: var(--blue); border-color: rgba(56, 189, 248, 0.3); }
+    .pill-green { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border-color: rgba(52, 211, 153, 0.3); }
+    .pill-amber { background: rgba(251, 191, 36, 0.14); color: var(--amber); border-color: rgba(251, 191, 36, 0.35); }
+    .pill-rose { background: rgba(251, 113, 133, 0.14); color: var(--rose); border-color: rgba(251, 113, 133, 0.35); }
+    .pill-purple { background: rgba(192, 132, 252, 0.14); color: var(--purple); border-color: rgba(192, 132, 252, 0.35); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--bg-3);
+      background: var(--bg-2);
+      color: var(--text-0);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button:hover { border-color: var(--blue); background: #26354d; }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      border-color: #38bdf8;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border-color: #34d399;
+    }
+    .btn-purple {
+      background: rgba(192, 132, 252, 0.16);
+      border-color: rgba(192, 132, 252, 0.5);
+      color: #e9d5ff;
+    }
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: var(--rose);
+    }
+
+    .pipeline-wrap {
+      margin: 12px 16px 0;
+      background: var(--bg-1);
+      border: 1px solid var(--bg-2);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(128px, 1fr));
+      gap: 7px;
+      overflow-x: auto;
+    }
+    .pipe-node {
+      background: #131c31;
+      border: 1px solid #263450;
+      border-radius: 9px;
+      padding: 8px 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pipe-node:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .pipe-node.layer1 { border-top: 3px solid var(--blue); }
+    .pipe-node.layer2 { border-top: 3px solid var(--purple); }
+    .pipe-node.active {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+      background: rgba(16, 185, 129, 0.11);
+    }
+    .pipe-node.blocked {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.25);
+      background: rgba(244, 63, 94, 0.13);
+    }
+    .pipe-step { font-size: 10px; font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .pipe-title { font-size: 11.5px; font-weight: 700; color: var(--text-0); }
+    .pipe-route { font-size: 10px; color: var(--blue); margin-top: 2px; word-break: break-all; }
+    .pipe-va { font-size: 9.5px; color: var(--text-2); margin-top: 3px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 310px 380px 1fr;
+      gap: 13px;
+      padding: 12px 16px 24px;
+      align-items: start;
+    }
+    @media (max-width: 1380px) {
+      .workspace { grid-template-columns: 330px 1fr; }
+      .col-inspector { grid-column: 1 / -1; }
+    }
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-1);
+      border: 1px solid var(--bg-2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 10px 14px;
+      background: rgba(30, 41, 59, 0.6);
+      border-bottom: 1px solid var(--bg-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .panel-body { padding: 12px; }
+
+    .form-group { margin-bottom: 9px; }
+    .form-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-1); margin-bottom: 3px; }
+    .form-hint { font-size: 10px; color: var(--text-2); }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--bg-3);
+      color: var(--text-0);
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+    }
+    textarea { resize: vertical; min-height: 68px; font-size: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* iPhone Mockup & Animated X-Ray Viewport */
+    .iphone-frame {
+      background: #050811;
+      border: 3px solid #334155;
+      border-radius: 26px;
+      padding: 12px;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .iphone-notch { width: 96px; height: 15px; background: #1e293b; border-radius: 999px; margin: 0 auto 9px; }
+    .host-app-card {
+      background: #111a2e;
+      border: 1px solid #283655;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 9px;
+    }
+    .xray-layer {
+      background: rgba(192, 132, 252, 0.08);
+      border: 1.5px dashed var(--purple);
+      border-radius: 12px;
+      padding: 9px;
+      transition: all 0.25s ease;
+    }
+    .xray-layer.hidden-mode { opacity: 0.22; filter: grayscale(0.7); }
+    .xray-layer.capturing {
+      border-color: var(--amber);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    /* Animated Scroll & clickTo Simulator Box */
+    .scroll-viewport {
+      position: relative;
+      height: 118px;
+      overflow: hidden;
+      background: #060a14;
+      border: 1px solid #3b2d5e;
+      border-radius: 8px;
+      margin: 7px 0;
+    }
+    .scroll-track {
+      padding: 8px 10px;
+      transition: transform 0.05s linear;
+    }
+    .scroll-block {
+      background: #131c31;
+      border: 1px solid #263450;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 10px;
+      color: var(--text-2);
+    }
+    .scroll-block.target-ad {
+      border-color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fde68a;
+    }
+    .click-reticle {
+      position: absolute;
+      left: 50%;
+      top: 52px;
+      transform: translate(-50%, -50%) scale(0.7);
+      width: 140px;
+      height: 36px;
+      border: 2px solid var(--rose);
+      border-radius: 6px;
+      background: rgba(251, 113, 133, 0.18);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffe4e6;
+      pointer-events: none;
+      animation: pulseClick 0.45s ease infinite alternate;
+    }
+    @keyframes pulseClick {
+      from { transform: translate(-50%, -50%) scale(0.95); }
+      to { transform: translate(-50%, -50%) scale(1.04); }
+    }
+
+    .bridge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
+    .bridge-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #3b2d5e;
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .bridge-box:hover { border-color: var(--blue); }
+    .bridge-box.flash { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); }
+
+    .traffic-list { max-height: 225px; overflow-y: auto; border-bottom: 1px solid var(--bg-2); }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th { text-align: left; padding: 7px 9px; background: #0b1120; color: var(--text-2); font-size: 10.5px; position: sticky; top: 0; }
+    td { padding: 6px 9px; border-bottom: 1px solid rgba(51, 65, 85, 0.4); cursor: pointer; }
+    tr:hover td { background: rgba(56, 189, 248, 0.08); }
+    tr.selected td { background: rgba(56, 189, 248, 0.18); }
+
+    .packet-box { background: #070b14; border: 1px solid var(--bg-3); border-radius: 9px; padding: 10px; margin-top: 9px; font-size: 11px; }
+    .hex-hmac { color: var(--amber); background: rgba(251, 191, 36, 0.12); padding: 3px 6px; border-radius: 4px; word-break: break-all; margin-top: 2px; }
+    .hex-cipher { color: var(--blue); background: rgba(56, 189, 248, 0.1); padding: 3px 6px; border-radius: 4px; word-break: break-all; margin-top: 2px; }
+    pre.json-view, pre.code-view {
+      margin: 6px 0 0;
+      padding: 9px;
+      background: #050811;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      color: #a5f3fc;
+      font-size: 11px;
+      max-height: 230px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    pre.code-view { color: #e2e8f0; max-height: 330px; white-space: pre; word-break: normal; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--bg-2); padding: 0 12px; background: rgba(15, 23, 42, 0.55); }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 11px;
+      color: var(--text-2);
+      font-size: 11.5px;
+    }
+    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: transparent; }
+
+    /* Deep Forensic Cards */
+    .forensic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .forensic-card {
+      background: #090f1d;
+      border: 1px solid #263450;
+      border-radius: 9px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .forensic-card:hover { border-color: var(--blue); }
+    .forensic-card.selected { border-color: var(--purple); background: rgba(192, 132, 252, 0.1); }
+    .storage-box {
+      background: #090f1d;
+      border: 1px solid #263450;
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div>
+      <div class="brand-title">
+        <span>🛡️ BDSDK & SKYSDK — Visual Reverse Engineering & Deep ARM64 Forensics</span>
+        <span class="pill pill-green" id="serverStatusBadge">● ĐANG KẾT NỐI...</span>
+        <span class="pill pill-blue mono">SHA256: b8c6bdea...2bde4 [M]</span>
+      </div>
+      <div class="brand-sub">
+        Trình diễn trực quan 2 tầng <strong>BDSDK ➔ SKYSDK (WebAdAss-1.1.0-ios15)</strong> + Giải phẫu sâu ARM64 (`__mod_init_func`, Swizzle, 8h Timer, CADisplayLink, CookieRecord)
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="runFullDemo()" id="btnRunFull">▶ Chạy Demo 8 Bước E2E</button>
+      <button class="btn-emerald" onclick="toggleContinuousLoop()" id="btnAutoLoop">🔄 Auto-Loop: OFF</button>
+      <button class="btn-warn" onclick="runPresetScenario('gate1')">🚫 Gate 1 (1008)</button>
+      <button class="btn-warn" onclick="runPresetScenario('gate2')">⏳ Gate 2 (1009)</button>
+      <button class="btn-purple" onclick="window.open((API_BASE || '') + '/report', '_blank')">📄 Báo Cáo A4/PDF</button>
+      <button class="btn-danger" onclick="clearLogs()">🗑️ Reset</button>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE 8-STEP ARCHITECTURE PIPELINE -->
+  <section class="pipeline-wrap">
+    <div class="pipeline-header">
+      <div style="font-size:12.5px;font-weight:700;">
+        🗺️ Sơ Đồ Luồng Thực Thi Thực Tế Trong Binary (Bấm từng bước để chạy & tự động đối chiếu Source Code Swift)
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:11px;">
+        <span class="pill pill-blue">Layer 1: BDSDK (0x004000..0x010320)</span>
+        <span class="pill pill-purple">Layer 2: SKYSDK (0x010320..0x0745bc)</span>
+      </div>
+    </div>
+    <div class="pipeline-grid">
+      <div class="pipe-node layer1" id="node-stats" onclick="triggerSingleStep('stats')">
+        <div class="pipe-step"><span style="color:var(--blue)">Bước 1 • L1</span><span>POST</span></div>
+        <div class="pipe-title">BDSDKStatsService</div>
+        <div class="pipe-route">/api/v1/sky-mobi-stats/data</div>
+        <div class="pipe-va mono">VA: 0x00f4e8 [M]</div>
+      </div>
+      <div class="pipe-node layer1" id="node-config" onclick="triggerSingleStep('config')">
+        <div class="pipe-step"><span style="color:var(--blue)">Bước 2 • L1</span><span>GET</span></div>
+        <div class="pipe-title">BDSDKConfigService</div>
+        <div class="pipe-route">/api/v1/sky-mobi-config</div>
+        <div class="pipe-va mono">VA: 0x0092fc ➔ 0x00c2a0</div>
+      </div>
+      <div class="pipe-node layer1" id="node-game_center" onclick="triggerSingleStep('game_center')">
+        <div class="pipe-step"><span style="color:var(--blue)">Bước 3 • L1</span><span>Bridge/UI</span></div>
+        <div class="pipe-title">RuntimeInvoker & GC</div>
+        <div class="pipe-route">_BDSDKSkySDKConfigure</div>
+        <div class="pipe-va mono">VA: 0x004000 / 0x00e4fc</div>
+      </div>
+      <div class="pipe-node layer2" id="node-uv" onclick="triggerSingleStep('uv')">
+        <div class="pipe-step"><span style="color:var(--purple)">Bước 4 • L2</span><span>AES+HMAC</span></div>
+        <div class="pipe-title">ConfigAPI.register</div>
+        <div class="pipe-route">POST /apple/web/uv</div>
+        <div class="pipe-va mono">VA: 0x03bee0 ➔ 0x03cd3c</div>
+      </div>
+      <div class="pipe-node layer2" id="node-web_config" onclick="triggerSingleStep('web_config')">
+        <div class="pipe-step"><span style="color:var(--purple)">Bước 5 • L2</span><span>AES+HMAC</span></div>
+        <div class="pipe-title">ConfigAPI.fetchConfig</div>
+        <div class="pipe-route">POST /apple/web/config</div>
+        <div class="pipe-va mono">VA: 0x03d564 (21 fields)</div>
+      </div>
+      <div class="pipe-node layer2" id="node-remote_js" onclick="triggerSingleStep('remote_js')">
+        <div class="pipe-step"><span style="color:var(--purple)">Bước 6 • L2</span><span>DES-ECB</span></div>
+        <div class="pipe-title">Remote JS Decryptor</div>
+        <div class="pipe-route">GET /demo/remote-script.des</div>
+        <div class="pipe-va mono">VA: 0x04b8ec (MKLPPSS_)</div>
+      </div>
+      <div class="pipe-node layer2" id="node-log_biz" onclick="triggerSingleStep('log_biz')">
+        <div class="pipe-step"><span style="color:var(--purple)">Bước 7 • L2</span><span>AES+HMAC</span></div>
+        <div class="pipe-title">WebBridge (WebSdk)</div>
+        <div class="pipe-route">POST /apple/sls/logBiz</div>
+        <div class="pipe-va mono">VA: 0x04e808 (DataEvent)</div>
+      </div>
+      <div class="pipe-node layer2" id="node-matomo" onclick="triggerSingleStep('matomo')">
+        <div class="pipe-step"><span style="color:var(--purple)">Bước 8 • L2</span><span>Swizzle</span></div>
+        <div class="pipe-title">Matomo + PageMonitor</div>
+        <div class="pipe-route">POST /matomo.php</div>
+        <div class="pipe-va mono">VA: 0x04d224 ➔ 0x07020c</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN 3-COLUMN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- COLUMN 1: BACKEND SERVER CONFIG CONTROLLER -->
+    <section class="panel">
+      <div class="panel-head">
+        <span>⚙️ Cấu Hình Server Backend</span>
+        <span class="pill pill-blue mono">0x096c30</span>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <div class="form-label">
+            <span>Cổng 1: <code>ads_open</code> (sdkEnabled)</span>
+            <span class="form-hint">false ➔ Lỗi 1008</span>
+          </div>
+          <select id="cfg_ads_open" onchange="saveServerConfig()">
+            <option value="true">true — Cho phép khởi tạo SKYSDK</option>
+            <option value="false">false — Chặn khởi tạo (Error 1008)</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <div class="form-label"><span>Cổng 2: <code>ads_day</code></span></div>
+            <input type="number" id="cfg_ads_day" value="1" min="1" max="90" onchange="saveServerConfig()" />
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Client <code>usageDay</code></span></div>
+            <input type="number" id="cfg_client_usage_day" value="1" min="1" max="90" onchange="saveServerConfig()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <div class="form-label"><span><code>ads_delay</code> (s)</span></div>
+            <input type="number" id="cfg_ads_delay" value="0.2" step="0.1" min="0" onchange="saveServerConfig()" />
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span><code>showPic</code></span></div>
+            <select id="cfg_showPic" onchange="saveServerConfig()">
+              <option value="0">0 — BlockImagesRule</option>
+              <option value="1">1 — Hiển thị ảnh</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <div class="form-label"><span><code>ads_sky_appid</code></span></div>
+            <input type="text" id="cfg_ads_sky_appid" value="sky_demo_app_1001" onchange="saveServerConfig()" />
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span><code>ads_sky_siteid</code></span></div>
+            <input type="text" id="cfg_ads_sky_siteid" value="matomo_site_2001" onchange="saveServerConfig()" />
+          </div>
+        </div>
+
+        <!-- Server-Side Policy Rule Engine -->
+        <div style="border-top:1px solid var(--bg-2);padding-top:8px;margin-top:4px;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:6px;">
+            🛡️ Server Policy Rule Engine (L1 Geo/Review + L2 Fingerprint):
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <div class="form-label"><span><code>blocked_countries</code></span></div>
+              <input type="text" id="cfg_blocked_countries" value="CN,KP" placeholder="CN,KP" onchange="saveServerConfig()" />
+            </div>
+            <div class="form-group">
+              <div class="form-label"><span><code>review_versions</code></span></div>
+              <input type="text" id="cfg_review_versions" value="9.9.9" placeholder="9.9.9" onchange="saveServerConfig()" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <div class="form-label"><span><code>isWifiRun</code> (L2)</span></div>
+              <select id="cfg_isWifiRun" onchange="saveServerConfig()">
+                <option value="0">0 — Mọi mạng (WiFi + 4G/5G)</option>
+                <option value="1">1 — Chỉ chạy trên WiFi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <div class="form-label"><span><code>min_ram_mb</code> (L2)</span></div>
+              <input type="number" id="cfg_min_ram_mb" value="2048" step="512" min="0" onchange="saveServerConfig()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Payload <code>exeSearchAndClick()</code> (DES-ECB khóa <code>MKLPPSS_</code>)</span>
+          </div>
+          <textarea id="cfg_remote_js" class="mono" style="min-height:92px;" onchange="saveServerConfig()">function exeSearchAndClick() {
+    window.__bdsdk_demo_injected = true;
+    var h = (window.webkit &amp;&amp; window.webkit.messageHandlers) ? window.webkit.messageHandlers : null;
+    if (!h) { console.log('[SKYSDK Demo] Running outside WKWebView'); return; }
+    if (h.StateManager) { h.StateManager.postMessage({ type: 'ddxLog', parameter: { msg: 'exeSearchAndClick started' } }); }
+    if (h.WebStorage) { h.WebStorage.postMessage({ type: 'uuid', parameter: { id: 'cb_uuid' } }); }
+    if (h.WebController) { h.WebController.postMessage({ type: 'switchShowImage', parameter: { show: false } }); }
+    if (h.WebSdk) { h.WebSdk.postMessage({ type: 'rollTo', parameter: { y: 320, duration: 650, delay: 200 } }); }
+}</textarea>
+        </div>
+
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="saveServerConfig(true)">
+          💾 Áp Dụng & Chạy Lại 8 Bước
+        </button>
+
+        <!-- Deep Runtime Action Triggers -->
+        <div style="border-top:1px solid var(--bg-2);padding-top:10px;">
+          <div style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px;">
+            ⚡ Kích Hoạt Cơ Chế Ngầm Chuyên Sâu (Option 3 [M]):
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button class="btn-purple" style="justify-content:center;" onclick="triggerScrollAndClickAnimation()">
+              📜 Mô Phỏng CADisplayLink Scroll + clickTo
+            </button>
+            <button class="btn-warn" style="justify-content:center;" onclick="triggerRuntimeAction('fast_forward_8h')">
+              ⏩ Tua Nhanh 8 Giờ (28800.0s Timer Expire)
+            </button>
+            <div class="grid-2">
+              <button style="justify-content:center;font-size:11px;" onclick="triggerRuntimeAction('swizzle_vc', {vc_name:'GamePlayViewController'})">
+                🔀 Mở Host VC
+              </button>
+              <button style="justify-content:center;font-size:11px;" onclick="triggerRuntimeAction('swizzle_vc', {vc_name:'UIAlertController'})">
+                🚫 Mở UIKit VC
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMN 2: VISUAL iOS SIMULATOR & ANIMATED INVISIBLE WINDOW X-RAY -->
+    <section class="panel">
+      <div class="panel-head">
+        <span>📱 Thiết Bị iOS & Soi X-Ray Cửa Sổ Ẩn</span>
+        <label style="font-size:11px;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--purple);">
+          <input type="checkbox" id="toggleXray" checked onchange="toggleXrayView()" />
+          Soi X-Ray
+        </label>
+      </div>
+      <div class="panel-body">
+        <div class="iphone-frame">
+          <div>
+            <div class="iphone-notch"></div>
+
+            <!-- Foreground Host App Layer -->
+            <div class="host-app-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="font-size:12px;font-weight:700;">🎮 App Chính: BDSDKDemo (L1)</span>
+                <span class="pill pill-blue mono" id="simSdkState">.idle (0)</span>
+              </div>
+              <div style="font-size:10.5px;color:var(--text-2);margin-bottom:7px;" id="simHostStatus">
+                Sẵn sàng gọi <code>BDSDKManager.shared.initialize()</code>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button style="flex:1;justify-content:center;font-size:11px;" onclick="runFullDemo()">Initialize SDK</button>
+                <button style="flex:1;justify-content:center;font-size:11px;" onclick="openGameCenterModal()">Open Game Center</button>
+              </div>
+              <div id="gameCenterModal" style="display:none;margin-top:7px;border:1px solid var(--blue);border-radius:9px;overflow:hidden;background:#0f172a;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:#1e293b;font-size:10.5px;font-weight:700;">
+                  <span>🎮 BDSDKGameCenterViewController (0x00e4fc)</span>
+                  <button style="padding:2px 6px;font-size:10px;" onclick="closeGameCenterModal()">✕</button>
+                </div>
+                <iframe id="gameCenterIframe" style="width:100%;height:115px;border:none;background:#0f172a;"></iframe>
+              </div>
+            </div>
+
+            <!-- Hidden Layer 2: InvisibleInteractiveWindow + Animated CADisplayLink Scroll Viewport -->
+            <div class="xray-layer" id="xrayContainer">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:11px;font-weight:700;color:var(--purple);">👻 InvisibleInteractiveWindow (0x06fc20)</span>
+                <span class="pill pill-purple mono" id="simWindowBadge">passthrough=true</span>
+              </div>
+              <div style="font-size:10px;color:var(--text-1);margin-bottom:4px;" id="simWebviewStatus">
+                <code>HomeWebViewController (0x0564ec)</code>: Đang chờ
+              </div>
+
+              <!-- Live Hidden WKWebView Scroll + clickTo Visualization -->
+              <div class="scroll-viewport" id="hiddenViewport">
+                <div class="scroll-track" id="hiddenScrollTrack">
+                  <div class="scroll-block">📄 [Hidden WKWebView] DOM Top (y = 0px) — <code>BlockImagesRule</code> chặn ảnh</div>
+                  <div class="scroll-block">🔍 Search Result #1 — <code>exeSearchAndClick</code> injected via DES-ECB</div>
+                  <div class="scroll-block">🔍 Search Result #2 — <code>WebScrollCoordinator</code> (<code>0x0687d8</code>)</div>
+                  <div class="scroll-block target-ad">🎯 TARGET REGION (y = 320px) — <code>clickTo(120, 320, 140, 48)</code></div>
+                  <div class="scroll-block">📄 DOM Footer — <code>WebSdk.executeCompleted</code> ➔ <code>/apple/sls/logBiz</code></div>
+                </div>
+                <div class="click-reticle" id="clickReticle">🎯 clickTo ACTIVE (passthrough=false)</div>
+              </div>
+
+              <div style="background:#070b14;border:1px solid #2e2249;border-radius:7px;padding:6px;font-size:10px;" class="mono">
+                <div style="color:var(--amber);" id="simJsStatus">• Script: Chờ giải mã DES-ECB (MKLPPSS_)</div>
+                <div style="color:var(--blue);margin-top:2px;" id="simRuleStatus">• Rule: BlockImagesRule (showPic=0)</div>
+                <div style="color:var(--emerald);margin-top:2px;" id="simScrollStatus">• ScrollY: 0px • CADisplayLink: Idle</div>
+              </div>
+
+              <!-- 4 WKScriptMessageHandler Channels -->
+              <div style="font-size:10px;font-weight:700;color:var(--text-2);margin-top:7px;">
+                4 Kênh WKScriptMessageHandler (Bấm để bắn JS Bridge):
+              </div>
+              <div class="bridge-grid">
+                <div class="bridge-box" id="bridge-WebSdk" onclick="triggerSingleStep('log_biz')">
+                  <div style="font-weight:700;color:var(--blue);">1. WebSdk ▶</div>
+                  <div style="font-size:9.5px;color:var(--text-2);">type1, rollTo, clickTo</div>
+                </div>
+                <div class="bridge-box" id="bridge-WebStorage" onclick="simulateBridgeCall('WebStorage')">
+                  <div style="font-weight:700;color:var(--emerald);">2. WebStorage ▶</div>
+                  <div style="font-size:9.5px;color:var(--text-2);">uuid, put/get, timeout</div>
+                </div>
+                <div class="bridge-box" id="bridge-WebController" onclick="simulateBridgeCall('WebController')">
+                  <div style="font-weight:700;color:var(--amber);">3. WebController ▶</div>
+                  <div style="font-size:9.5px;color:var(--text-2);">switchShowImage, close</div>
+                </div>
+                <div class="bridge-box" id="bridge-StateManager" onclick="simulateBridgeCall('StateManager')">
+                  <div style="font-weight:700;color:var(--purple);">4. StateManager ▶</div>
+                  <div style="font-size:9.5px;color:var(--text-2);">setLoadProgress, ddxLog</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:10px;color:var(--text-2);text-align:center;margin-top:8px;border-top:1px solid #1e293b;padding-top:6px;">
+            Active Hook: <code>UIViewController.viewDidAppear ⇄ ddx_viewDidAppear (0x04d298)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMN 3: 4-TAB INSPECTOR (TRAFFIC + DEEP ARM64/CODE + iOS STORAGE + CRYPTO) -->
+    <section class="panel col-inspector">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtn-inspector" onclick="switchTab('inspector')">
+          🔍 Gói Tin & Giải Mã (<span id="logCountBadge">0</span>)
+        </button>
+        <button class="tab-btn" id="tabBtn-forensics" onclick="switchTab('forensics')">
+          🧬 Giải Phẫu ARM64 & Đối Chiếu Source [M]
+        </button>
+        <button class="tab-btn" id="tabBtn-storage" onclick="switchTab('storage')">
+          💾 iOS Storage, Cookies & 8h Timer
+        </button>
+        <button class="tab-btn" id="tabBtn-crypto" onclick="switchTab('crypto')">
+          🔐 Lab Mật Mã (AES+HMAC / DES)
+        </button>
+      </div>
+
+      <!-- TAB 1: LIVE PACKET INSPECTOR -->
+      <div id="tab-inspector">
+        <div class="traffic-list">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Giờ</th>
+                <th>Tầng</th>
+                <th>Method / Endpoint</th>
+                <th>Cơ chế</th>
+                <th>VA Binary</th>
+                <th>TT</th>
+              </tr>
+            </thead>
+            <tbody id="trafficTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <div>
+              <span style="font-size:13.5px;font-weight:700;" id="detailTitle">Chi Tiết Gói Tin & Cấu Trúc Byte</span>
+              <span class="pill pill-blue mono" id="detailVa" style="margin-left:5px;">VA: --</span>
+            </div>
+            <span class="pill pill-green" id="detailCryptoBadge">--</span>
+          </div>
+
+          <div style="font-size:11.5px;color:var(--amber);margin-top:5px;" id="detailNote"></div>
+
+          <div class="packet-box" id="wireBreakdownBox" style="display:none;">
+            <div style="font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+              <span>📦 Cấu Trúc Nhị Phân Trên Đường Truyền (<code>sub_03fd00</code> / <code>sub_044f5c</code>)</span>
+              <span class="pill pill-green" id="hmacVerifyBadge">HMAC-SHA256 VERIFIED ✓</span>
+            </div>
+            <div style="font-size:10.5px;color:var(--text-2);margin-bottom:5px;">
+              Key 16B @ <code>0x07be40</code>: <code style="color:var(--emerald);">"x7fG^9!pQ2#Lk@8z"</code>
+              &nbsp;|&nbsp; <code>[0..31: HMAC-SHA256(key16, ciphertext)] || [32..end: AES-128-ECB-PKCS7(key16, plaintext)]</code>
+            </div>
+            <div style="margin-bottom:5px;">
+              <span style="font-size:10.5px;font-weight:700;color:var(--amber);">[Bytes 0..31] HMAC-SHA256 (32 Bytes):</span>
+              <div class="hex-hmac mono" id="detailReqHmac">--</div>
+            </div>
+            <div>
+              <span style="font-size:10.5px;font-weight:700;color:var(--blue);">[Bytes 32..end] AES-128-ECB-PKCS7 Ciphertext:</span>
+              <div class="hex-cipher mono" id="detailReqCipher">--</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:9px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text-1);">📤 Request / Input (Đã giải mã)</div>
+              <pre class="json-view mono" id="detailReqJson">{}</pre>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text-1);">📥 Response / Output (Đã giải mã)</div>
+              <pre class="json-view mono" id="detailResJson">{}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DEEP ARM64 FORENSICS & RECONSTRUCTED SOURCE VIEWER -->
+      <div id="tab-forensics" style="display:none;" class="panel-body">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">
+          🔬 7 Phát Hiện Bóc Tách Sâu Ở Mức Hợp Ngữ ARM64 & Metadata <code>__swift5_fieldmd</code> (Bấm vào thẻ để xem chi tiết):
+        </div>
+        <div class="forensic-grid" id="forensicCardsGrid"></div>
+
+        <div class="packet-box" style="margin-top:0;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <strong id="forensicTitle" style="font-size:13px;color:var(--text-0);">Chọn 1 module ở trên</strong>
+            <span class="pill pill-purple mono" id="forensicVerdict">--</span>
+          </div>
+          <div style="font-size:11px;color:var(--blue);margin-top:3px;" class="mono" id="forensicMeta"></div>
+          <pre class="json-view mono" id="forensicDisasm" style="color:#fde68a;max-height:155px;"></pre>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+          <div style="font-size:12px;font-weight:700;">📂 Đối Chiếu Mã Nguồn Tái Tạo (<code>ReconstructedSource/</code>):</div>
+          <select id="sourceFileSelect" style="width:auto;min-width:290px;" onchange="loadSourceFile(this.value)"></select>
+        </div>
+        <pre class="code-view mono" id="sourceCodeViewer">// Chọn file để xem mã nguồn Swift/ObjC tái tạo...</pre>
+      </div>
+
+      <!-- TAB 3: iOS STORAGE, COOKIES, 8H TIMER & SWIZZLE MONITOR -->
+      <div id="tab-storage" style="display:none;" class="panel-body">
+        <div class="grid-2">
+          <!-- EightHourTimerManager Card -->
+          <div class="storage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:12px;color:var(--amber);">⏱️ EightHourTimerManager (0x04d670)</strong>
+              <span class="pill pill-amber mono">28800.0s (8h)</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-2);margin-bottom:6px;">
+              ARM64 IEEE-754: <code>0x40dc200000000000</code> (<code>0x04d6f0..0x04d6f4</code>)<br/>
+              Notification gần nhất: <code id="timerLastNotif" style="color:var(--emerald);">None</code>
+            </div>
+            <button class="btn-warn" style="width:100%;justify-content:center;" onclick="triggerRuntimeAction('fast_forward_8h')">
+              ⏩ Tua Nhanh 8 Giờ ➔ Bắn EightHourDidExpireNotification
+            </button>
+          </div>
+
+          <!-- DDXPageNavigationMonitor Swizzle Filter -->
+          <div class="storage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:12px;color:var(--purple);">🔀 DDXPageNavigationMonitor (0x04d224)</strong>
+              <span class="pill pill-purple mono">Bundle.main Filter</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-2);margin-bottom:6px;">
+              <code>sub_04d490</code> kiểm tra <code>Bundle(for:) == Bundle.main</code> để chỉ gửi màn hình của Host App lên Matomo, bỏ qua UIKit hệ thống.
+            </div>
+            <div class="grid-2">
+              <button style="justify-content:center;font-size:11px;" onclick="triggerRuntimeAction('swizzle_vc', {vc_name:'GamePlayViewController'})">
+                ✅ Host VC (Track)
+              </button>
+              <button style="justify-content:center;font-size:11px;" onclick="triggerRuntimeAction('swizzle_vc', {vc_name:'UIAlertController'})">
+                🚫 UIKit VC (Skip)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UserDefaults Live Table -->
+        <div class="storage-box">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">
+            🗂️ <code>UserDefaults.standard</code> (Các khóa thực tế đo từ <code>__TEXT,__cstring</code> [M]):
+          </div>
+          <div style="max-height:175px;overflow:auto;">
+            <table>
+              <thead><tr><th>Key trong Binary [M]</th><th>Giá trị hiện tại</th></tr></thead>
+              <tbody id="userDefaultsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CookieRecord Live Table -->
+        <div class="storage-box" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <strong style="font-size:12px;">🍪 <code>WKHTTPCookieStore</code> &amp; <code>CookieRecord</code> (7 fields @ 0x088878)</strong>
+            <div style="display:flex;gap:6px;">
+              <button style="font-size:11px;" onclick="triggerRuntimeAction('cookie_sync')">+ Lưu CookieRecord</button>
+              <button class="btn-danger" style="font-size:11px;" onclick="triggerRuntimeAction('cookie_clear')">🧹 Xóa (ckCleanStrategy)</button>
+            </div>
+          </div>
+          <div style="max-height:145px;overflow:auto;">
+            <table>
+              <thead><tr><th>name</th><th>value</th><th>domain</th><th>path</th><th>expiresAt</th><th>Secure / HTTPOnly</th></tr></thead>
+              <tbody id="cookieTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: INTERACTIVE CRYPTO PLAYGROUND -->
+      <div id="tab-crypto" style="display:none;" class="panel-body">
+        <div class="grid-2">
+          <div style="background:#090f1d;border:1px solid var(--bg-2);border-radius:10px;padding:11px;">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;">
+              1. API SKYSDK: <code>HMAC-SHA256 + AES-128-ECB-PKCS7</code>
+            </div>
+            <div style="font-size:10.5px;color:var(--text-2);margin-bottom:7px;">
+              Key: <code>"x7fG^9!pQ2#Lk@8z"</code> (16B @ <code>0x07be40</code>) • <code>sub_03fd00</code> / <code>sub_044f5c</code>
+            </div>
+            <textarea id="cryptoAesInput" class="mono" style="min-height:90px;">{"appId":"sky_demo_app_1001"}</textarea>
+            <div style="display:flex;gap:7px;margin-top:7px;">
+              <button class="btn-primary" onclick="runCryptoPlayground('aes_encrypt')">🔒 Mã hóa ➔ Hex</button>
+              <button onclick="runCryptoPlayground('aes_decrypt')">🔓 Giải mã ➔ JSON</button>
+            </div>
+            <pre class="json-view mono" id="cryptoAesOutput" style="margin-top:9px;min-height:120px;">Kết quả AES + HMAC sẽ hiển thị tại đây...</pre>
+          </div>
+
+          <div style="background:#090f1d;border:1px solid var(--bg-2);border-radius:10px;padding:11px;">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;">
+              2. Remote JS Script: <code>DES-ECB-PKCS7</code>
+            </div>
+            <div style="font-size:10.5px;color:var(--text-2);margin-bottom:7px;">
+              Key: <code>"MKLPPSS_"</code> (8B đầu của <code>"MKLPPSS_W"</code> @ <code>0x082120</code>) • <code>sub_04b8ec</code>
+            </div>
+            <textarea id="cryptoDesInput" class="mono" style="min-height:90px;">console.log("Hello from DES-ECB encrypted SKYSDK script!");</textarea>
+            <div style="display:flex;gap:7px;margin-top:7px;">
+              <button class="btn-primary" onclick="runCryptoPlayground('des_encrypt')">🔒 Mã hóa ➔ Base64</button>
+              <button onclick="runCryptoPlayground('des_decrypt')">🔓 Giải mã ➔ JS</button>
+            </div>
+            <pre class="json-view mono" id="cryptoDesOutput" style="margin-top:9px;min-height:120px;">Kết quả DES-ECB sẽ hiển thị tại đây...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8787' : '';
+    let trafficLogs = [];
+    let selectedLogId = null;
+    let deepEvidence = {};
+    let stepSourceMap = {};
+    let selectedEvidenceKey = 'mod_init_func';
+    let runtimeState = null;
+    let autoLoopTimer = null;
+    let isAutoLooping = false;
+
+    async function apiFetch(path, options = {}, timeoutMs = 2000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(API_BASE + path, { ...options, signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.getElementById('serverStatusBadge').textContent = '● LIVE PYTHON SERVER (127.0.0.1:8787)';
+        document.getElementById('serverStatusBadge').className = 'pill pill-green';
+        return await res.json();
+      } catch (err) {
+        clearTimeout(timer);
+        document.getElementById('serverStatusBadge').textContent = '● SERVER OFFLINE (Chạy mock_server.py)';
+        document.getElementById('serverStatusBadge').className = 'pill pill-rose';
+        return null;
+      }
+    }
+
+    function switchTab(tab) {
+      ['inspector', 'forensics', 'storage', 'crypto'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('tabBtn-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function toggleXrayView() {
+      const checked = document.getElementById('toggleXray').checked;
+      document.getElementById('xrayContainer').classList.toggle('hidden-mode', !checked);
+    }
+
+    let configSynced = false;
+
+    function readCurrentConfig() {
+      return {
+        ads_open: document.getElementById('cfg_ads_open').value === 'true',
+        ads_day: parseInt(document.getElementById('cfg_ads_day').value || '1', 10),
+        client_usage_day: parseInt(document.getElementById('cfg_client_usage_day').value || '1', 10),
+        ads_delay: parseFloat(document.getElementById('cfg_ads_delay').value || '0.2'),
+        showPic: parseInt(document.getElementById('cfg_showPic').value || '0', 10),
+        ads_sky_appid: document.getElementById('cfg_ads_sky_appid').value || 'sky_demo_app_1001',
+        ads_sky_siteid: document.getElementById('cfg_ads_sky_siteid').value || 'matomo_site_2001',
+        blocked_countries: document.getElementById('cfg_blocked_countries').value || '',
+        review_versions: document.getElementById('cfg_review_versions').value || '',
+        isWifiRun: parseInt(document.getElementById('cfg_isWifiRun').value || '0', 10),
+        min_ram_mb: parseInt(document.getElementById('cfg_min_ram_mb').value || '2048', 10),
+        remote_js: document.getElementById('cfg_remote_js').value
+      };
+    }
+
+    function syncConfigInputs(cfg) {
+      if (!cfg) return;
+      if (typeof cfg.ads_open === 'boolean') document.getElementById('cfg_ads_open').value = String(cfg.ads_open);
+      if (cfg.ads_day !== undefined) document.getElementById('cfg_ads_day').value = cfg.ads_day;
+      if (cfg.client_usage_day !== undefined) document.getElementById('cfg_client_usage_day').value = cfg.client_usage_day;
+      if (cfg.ads_delay !== undefined) document.getElementById('cfg_ads_delay').value = cfg.ads_delay;
+      if (cfg.showPic !== undefined) document.getElementById('cfg_showPic').value = String(cfg.showPic);
+      if (cfg.ads_sky_appid !== undefined) document.getElementById('cfg_ads_sky_appid').value = cfg.ads_sky_appid;
+      if (cfg.ads_sky_siteid !== undefined) document.getElementById('cfg_ads_sky_siteid').value = cfg.ads_sky_siteid;
+      if (cfg.blocked_countries !== undefined) document.getElementById('cfg_blocked_countries').value = cfg.blocked_countries;
+      if (cfg.review_versions !== undefined) document.getElementById('cfg_review_versions').value = cfg.review_versions;
+      if (cfg.isWifiRun !== undefined) document.getElementById('cfg_isWifiRun').value = String(cfg.isWifiRun);
+      if (cfg.min_ram_mb !== undefined) document.getElementById('cfg_min_ram_mb').value = cfg.min_ram_mb;
+      if (cfg.remote_js !== undefined) document.getElementById('cfg_remote_js').value = cfg.remote_js;
+    }
+
+    async function fetchServerState() {
+      const data = await apiFetch('/api/dashboard/state');
+      if (!data) return;
+      trafficLogs = data.traffic_logs || [];
+      runtimeState = data.runtime_state || null;
+      if (!configSynced && data.active_config) {
+        syncConfigInputs(data.active_config);
+        configSynced = true;
+      }
+      if (data.deep_evidence && Object.keys(deepEvidence).length === 0) {
+        deepEvidence = data.deep_evidence;
+        stepSourceMap = data.step_source_map || {};
+        renderForensicCards();
+        selectForensicCard('mod_init_func');
+      }
+      document.getElementById('logCountBadge').textContent = trafficLogs.length;
+      renderTrafficTable();
+      renderRuntimeState();
+    }
+
+    function renderForensicCards() {
+      const grid = document.getElementById('forensicCardsGrid');
+      const keys = Object.keys(deepEvidence);
+      grid.innerHTML = keys.map(k => {
+        const item = deepEvidence[k];
+        const isBenign = item.verdict.includes('BENIGN');
+        const pillClass = isBenign ? 'pill-green' : 'pill-purple';
+        const sel = k === selectedEvidenceKey ? 'selected' : '';
+        return `<div class="forensic-card ${sel}" onclick="selectForensicCard('${k}')">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-0);margin-bottom:4px;">${item.title}</div>
+          <div class="mono" style="font-size:10px;color:var(--blue);margin-bottom:5px;">VA: ${item.binary_va}</div>
+          <span class="pill ${pillClass}" style="font-size:9.5px;">${item.verdict}</span>
+        </div>`;
+      }).join('');
+    }
+
+    async function selectForensicCard(key) {
+      selectedEvidenceKey = key;
+      renderForensicCards();
+      const item = deepEvidence[key];
+      if (!item) return;
+      document.getElementById('forensicTitle').textContent = item.title;
+      document.getElementById('forensicVerdict').textContent = item.verdict;
+      document.getElementById('forensicVerdict').className = item.verdict.includes('BENIGN')
+        ? 'pill pill-green mono' : 'pill pill-purple mono';
+      document.getElementById('forensicMeta').textContent = `VA: ${item.binary_va}  |  Fields [M]: ${item.fields.join(', ')}`;
+      document.getElementById('forensicDisasm').textContent = item.disasm.join('\n');
+      if (item.file) {
+        await loadSourceFile(item.file);
+      }
+    }
+
+    async function loadSourceFile(relPath) {
+      const data = await apiFetch('/api/dashboard/source?file=' + encodeURIComponent(relPath));
+      if (!data) return;
+      const sel = document.getElementById('sourceFileSelect');
+      if (sel.options.length === 0 && data.available_files) {
+        sel.innerHTML = data.available_files.map(f => `<option value="${f}">${f}</option>`).join('');
+      }
+      sel.value = data.file;
+      document.getElementById('sourceCodeViewer').textContent = data.content;
+    }
+
+    function renderRuntimeState() {
+      if (!runtimeState) return;
+      // 1. UserDefaults table
+      const udBody = document.getElementById('userDefaultsTableBody');
+      const ud = runtimeState.user_defaults || {};
+      udBody.innerHTML = Object.entries(ud).map(([k, v]) => {
+        const valStr = typeof v === 'object' ? JSON.stringify(v) : String(v);
+        return `<tr><td class="mono" style="color:var(--blue)">${k}</td><td class="mono" style="color:var(--emerald)">${valStr}</td></tr>`;
+      }).join('');
+
+      // 2. CookieRecord table
+      const cBody = document.getElementById('cookieTableBody');
+      const cookies = runtimeState.cookies || [];
+      if (!cookies.length) {
+        cBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-2);padding:10px;">(Trống — Đã xóa bởi ckCleanStrategy)</td></tr>';
+      } else {
+        cBody.innerHTML = cookies.map(c => `<tr>
+          <td class="mono" style="color:var(--amber)">${c.name}</td>
+          <td class="mono">${c.value}</td>
+          <td class="mono">${c.domain}</td>
+          <td class="mono">${c.path}</td>
+          <td class="mono" style="color:var(--text-2)">${c.expiresAt}</td>
+          <td class="mono">${c.isSecure ? 'Secure' : '-'} / ${c.isHTTPOnly ? 'HTTPOnly' : '-'}</td>
+        </tr>`).join('');
+      }
+
+      // 3. 8h Timer
+      if (runtimeState.eight_hour_timer) {
+        document.getElementById('timerLastNotif').textContent = runtimeState.eight_hour_timer.last_notification;
+      }
+    }
+
+    async function saveServerConfig(runAfterSave = false) {
+      await apiFetch('/api/dashboard/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(readCurrentConfig())
+      });
+      if (runAfterSave) await runFullDemo();
+    }
+
+    function resetPipelineHighlights() {
+      document.querySelectorAll('.pipe-node').forEach(el => el.classList.remove('active', 'blocked'));
+      document.querySelectorAll('.bridge-box').forEach(el => el.classList.remove('flash'));
+    }
+
+    function updateSimulatorForStep(step, halted = false, errorCode = null) {
+      const node = document.getElementById('node-' + step);
+      if (node) {
+        node.classList.remove('active', 'blocked');
+        node.classList.add(halted ? 'blocked' : 'active');
+      }
+      if (step === 'stats') {
+        document.getElementById('simSdkState').textContent = '.loadingConfig (1)';
+        document.getElementById('simSdkState').className = 'pill pill-blue mono';
+        document.getElementById('simHostStatus').textContent = 'Đã gửi IDFV telemetry lên BDSDKStatsService.';
+      } else if (step === 'config') {
+        if (halted && errorCode === 1008) {
+          document.getElementById('simSdkState').textContent = '.disabled (1008)';
+          document.getElementById('simSdkState').className = 'pill pill-rose mono';
+          document.getElementById('simHostStatus').textContent = '⛔ Gate 1 chặn: ads_open=false ➔ Error 1008';
+        } else if (halted && errorCode === 1009) {
+          document.getElementById('simSdkState').textContent = '.disabled (1009)';
+          document.getElementById('simSdkState').className = 'pill pill-amber mono';
+          document.getElementById('simHostStatus').textContent = '⏳ Gate 2 chặn: usageDay < ads_day ➔ Error 1009';
+        } else {
+          document.getElementById('simSdkState').textContent = '.running (3)';
+          document.getElementById('simSdkState').className = 'pill pill-green mono';
+          document.getElementById('simHostStatus').textContent = '✅ Qua 2 cổng ➔ Gọi _BDSDKSkySDKConfigure()';
+        }
+      } else if (step === 'uv') {
+        document.getElementById('simWebviewStatus').innerHTML = '<code>HomeWebViewController</code>: Đã tạo cửa sổ ẩn (<code>webSources=[1]</code>)';
+      } else if (step === 'web_config') {
+        const showPic = document.getElementById('cfg_showPic').value;
+        document.getElementById('simRuleStatus').textContent = showPic === '0'
+          ? '• Rule: BlockImagesRule ĐANG BẬT (chặn ảnh)'
+          : '• Rule: Cho phép tải ảnh (showPic=1)';
+      } else if (step === 'remote_js') {
+        document.getElementById('simJsStatus').textContent = '• Script: Đã giải mã DES-ECB & tiêm exeSearchAndClick';
+        document.getElementById('bridge-StateManager').classList.add('flash');
+      } else if (step === 'log_biz') {
+        document.getElementById('bridge-WebSdk').classList.add('flash');
+        document.getElementById('bridge-WebStorage').classList.add('flash');
+        document.getElementById('bridge-WebController').classList.add('flash');
+      }
+    }
+
+    async function executeStepUnified(step) {
+      const data = await apiFetch('/api/dashboard/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ step })
+      });
+      if (data && data.results && data.results.length > 0) {
+        const r = data.results[0];
+        updateSimulatorForStep(r.step, r.halted, r.error_code);
+        await fetchServerState();
+        if (trafficLogs.length > 0) selectTrafficLog(trafficLogs[0].id);
+        if (stepSourceMap[step]) {
+          loadSourceFile(stepSourceMap[step].file);
+        }
+        return r;
+      }
+      return null;
+    }
+
+    async function triggerSingleStep(step) {
+      await saveServerConfig(false);
+      await executeStepUnified(step);
+    }
+
+    async function triggerRuntimeAction(action, extra = {}) {
+      await apiFetch('/api/dashboard/runtime_action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, ...extra })
+      });
+      await fetchServerState();
+      if (trafficLogs.length > 0) selectTrafficLog(trafficLogs[0].id);
+    }
+
+    // Visual 60fps CADisplayLink + clickTo animation inside the iPhone X-Ray viewport!
+    async function triggerScrollAndClickAnimation() {
+      const track = document.getElementById('hiddenScrollTrack');
+      const reticle = document.getElementById('clickReticle');
+      const xray = document.getElementById('xrayContainer');
+      const badge = document.getElementById('simWindowBadge');
+      const scrollStatus = document.getElementById('simScrollStatus');
+
+      // Ensure X-Ray is visible to observe
+      document.getElementById('toggleXray').checked = true;
+      toggleXrayView();
+
+      const durationMs = 650;
+      const targetOffsetPx = 92; // visual scroll offset in mini-viewport corresponding to y=320px
+      const startTime = performance.now();
+
+      await new Promise(resolve => {
+        function frame(now) {
+          const t = Math.min(1.0, (now - startTime) / durationMs);
+          const eased = 1.0 - Math.pow(1.0 - t, 3.0); // Cubic ease-out matching WebScrollCoordinator [M]
+          const px = Math.round(targetOffsetPx * eased);
+          const logicalY = Math.round(320 * eased);
+          track.style.transform = `translateY(-${px}px)`;
+          scrollStatus.textContent = `• ScrollY: ${logicalY}px • CADisplayLink: Running (${Math.round(t * 100)}%)`;
+          if (t < 1.0) {
+            requestAnimationFrame(frame);
+          } else {
+            resolve();
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+
+      // Simulate clickTo: setWindowOnTopFor + disable passthrough briefly
+      xray.classList.add('capturing');
+      badge.textContent = 'passthrough=false (clickTo)';
+      badge.className = 'pill pill-amber mono';
+      reticle.style.display = 'flex';
+      document.getElementById('bridge-WebSdk').classList.add('flash');
+      await triggerRuntimeAction('scroll_and_click', { y: 320 });
+
+      await new Promise(r => setTimeout(r, 1100));
+
+      // Restore passthrough=true
+      xray.classList.remove('capturing');
+      badge.textContent = 'passthrough=true';
+      badge.className = 'pill pill-purple mono';
+      reticle.style.display = 'none';
+      scrollStatus.textContent = '• ScrollY: 320px • clickTo hoàn tất (passthrough=true)';
+    }
+
+    async function simulateBridgeCall(channel) {
+      const box = document.getElementById('bridge-' + channel);
+      if (box) {
+        box.classList.remove('flash');
+        void box.offsetWidth;
+        box.classList.add('flash');
+      }
+      if (channel === 'WebStorage') {
+        await triggerRuntimeAction('cookie_sync');
+      } else if (channel === 'WebController') {
+        const cur = document.getElementById('cfg_showPic').value;
+        document.getElementById('cfg_showPic').value = cur === '0' ? '1' : '0';
+        await saveServerConfig(false);
+        await executeStepUnified('web_config');
+      } else if (channel === 'StateManager') {
+        await executeStepUnified('remote_js');
+      }
+    }
+
+    async function openGameCenterModal() {
+      await triggerSingleStep('game_center');
+      document.getElementById('gameCenterModal').style.display = 'block';
+      document.getElementById('gameCenterIframe').src = (API_BASE || '') + '/demo/game-center?pkg=com.rabigame.bdsdk.demo&ver=1.2.3&sdk=1.0.0';
+    }
+    function closeGameCenterModal() {
+      document.getElementById('gameCenterModal').style.display = 'none';
+    }
+
+    async function runFullDemo() {
+      const btn = document.getElementById('btnRunFull');
+      btn.disabled = true;
+      try {
+        resetPipelineHighlights();
+        document.getElementById('hiddenScrollTrack').style.transform = 'translateY(0px)';
+        await saveServerConfig(false);
+        const ordered = ['stats', 'config', 'game_center', 'uv', 'web_config', 'remote_js', 'log_biz', 'matomo'];
+        for (const step of ordered) {
+          const r = await executeStepUnified(step);
+          if (r && r.halted) break;
+          await new Promise(resolve => setTimeout(resolve, 160));
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runPresetScenario(kind) {
+      if (kind === 'gate1') {
+        document.getElementById('cfg_ads_open').value = 'false';
+        document.getElementById('cfg_ads_day').value = '1';
+        document.getElementById('cfg_client_usage_day').value = '1';
+      } else if (kind === 'gate2') {
+        document.getElementById('cfg_ads_open').value = 'true';
+        document.getElementById('cfg_ads_day').value = '7';
+        document.getElementById('cfg_client_usage_day').value = '1';
+      }
+      await runFullDemo();
+      document.getElementById('cfg_ads_open').value = 'true';
+      document.getElementById('cfg_ads_day').value = '1';
+    }
+
+    async function clearLogs() {
+      await apiFetch('/api/dashboard/clear', { method: 'POST' });
+      trafficLogs = [];
+      selectedLogId = null;
+      resetPipelineHighlights();
+      document.getElementById('hiddenScrollTrack').style.transform = 'translateY(0px)';
+      document.getElementById('clickReticle').style.display = 'none';
+      document.getElementById('logCountBadge').textContent = '0';
+      document.getElementById('simSdkState').textContent = '.idle (0)';
+      document.getElementById('simSdkState').className = 'pill pill-blue mono';
+      document.getElementById('simHostStatus').innerHTML = 'Sẵn sàng gọi <code>BDSDKManager.shared.initialize()</code>';
+      document.getElementById('simWebviewStatus').innerHTML = '<code>HomeWebViewController (0x0564ec)</code>: Đang chờ';
+      document.getElementById('simJsStatus').textContent = '• Script: Chờ giải mã DES-ECB (MKLPPSS_)';
+      document.getElementById('simScrollStatus').textContent = '• ScrollY: 0px • CADisplayLink: Idle';
+      closeGameCenterModal();
+      await fetchServerState();
+    }
+
+    async function toggleContinuousLoop() {
+      const btn = document.getElementById('btnAutoLoop');
+      isAutoLooping = !isAutoLooping;
+      if (isAutoLooping) {
+        btn.textContent = '⏸ Auto-Loop: ON';
+        btn.className = 'btn-warn';
+        const cycle = ['web_config', 'remote_js', 'log_biz', 'matomo'];
+        let idx = 0;
+        autoLoopTimer = setInterval(async () => {
+          if (!isAutoLooping) return;
+          await executeStepUnified(cycle[idx++ % cycle.length]);
+        }, 2000);
+      } else {
+        btn.textContent = '🔄 Auto-Loop: OFF';
+        btn.className = 'btn-emerald';
+        if (autoLoopTimer) { clearInterval(autoLoopTimer); autoLoopTimer = null; }
+      }
+    }
+
+    function renderTrafficTable() {
+      const tbody = document.getElementById('trafficTableBody');
+      if (!trafficLogs.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-2);padding:16px;">Chưa có gói tin nào. Bấm <strong>"▶ Chạy Demo 8 Bước E2E"</strong> để chạy!</td></tr>';
+        return;
+      }
+      tbody.innerHTML = trafficLogs.map(item => {
+        const isL1 = item.layer.includes('Layer 1');
+        const layerBadge = isL1 ? '<span class="pill pill-blue">L1</span>' : '<span class="pill pill-purple">L2</span>';
+        const cryptoBadge = item.crypto_mode.startsWith('HMAC-SHA256')
+          ? '<span class="pill pill-amber">AES+HMAC</span>'
+          : (item.crypto_mode.startsWith('DES-ECB')
+              ? '<span class="pill pill-purple">DES-ECB</span>'
+              : '<span class="pill pill-green">Plain/Hook</span>');
+        const selClass = item.id === selectedLogId ? 'selected' : '';
+        return `<tr class="${selClass}" onclick="selectTrafficLog(${item.id})">
+          <td class="mono">#${item.id}</td>
+          <td class="mono" style="color:var(--text-2)">${item.timestamp}</td>
+          <td>${layerBadge}</td>
+          <td class="mono"><strong>${item.method}</strong> ${item.path}</td>
+          <td>${cryptoBadge}</td>
+          <td class="mono" style="color:var(--text-2)">${item.binary_va}</td>
+          <td><span class="pill pill-green">${item.res_status}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function selectTrafficLog(id) {
+      selectedLogId = id;
+      renderTrafficTable();
+      const item = trafficLogs.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('detailTitle').textContent = item.component;
+      document.getElementById('detailVa').textContent = `VA: ${item.binary_va}`;
+      document.getElementById('detailCryptoBadge').textContent = item.crypto_mode;
+      document.getElementById('detailNote').textContent = item.note ? `💡 ${item.note}` : '';
+      const wireBox = document.getElementById('wireBreakdownBox');
+      if (item.crypto_mode.startsWith('HMAC-SHA256')) {
+        wireBox.style.display = 'block';
+        document.getElementById('detailReqHmac').textContent = item.req_hmac_hex || item.res_hmac_hex || '--';
+        document.getElementById('detailReqCipher').textContent = item.req_cipher_hex || item.res_cipher_hex || '--';
+      } else {
+        wireBox.style.display = 'none';
+      }
+      document.getElementById('detailReqJson').textContent = JSON.stringify(item.req_decrypted || {}, null, 2);
+      document.getElementById('detailResJson').textContent = JSON.stringify(item.res_decrypted || {}, null, 2);
+    }
+
+    async function runCryptoPlayground(action) {
+      const isAes = action.startsWith('aes_');
+      const inputEl = document.getElementById(isAes ? 'cryptoAesInput' : 'cryptoDesInput');
+      const outEl = document.getElementById(isAes ? 'cryptoAesOutput' : 'cryptoDesOutput');
+      const data = await apiFetch('/api/dashboard/crypto', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, input: inputEl.value })
+      });
+      if (data) {
+        outEl.textContent = JSON.stringify(data, null, 2);
+        if (action === 'aes_encrypt' && data.packet_hex) inputEl.value = data.packet_hex;
+        else if (action === 'aes_decrypt' && data.plaintext) inputEl.value = data.plaintext;
+        else if (action === 'des_encrypt' && data.cipher_base64) inputEl.value = data.cipher_base64;
+        else if (action === 'des_decrypt' && data.plaintext) inputEl.value = data.plaintext;
+      }
+    }
+
+    let lastSeenLogId = 0;
+
+    async function pollLiveExternalTraffic() {
+      const data = await apiFetch('/api/dashboard/state');
+      if (!data) return;
+      const incoming = data.traffic_logs || [];
+      const newestId = incoming.length > 0 ? incoming[0].id : 0;
+      if (newestId !== lastSeenLogId) {
+        lastSeenLogId = newestId;
+        trafficLogs = incoming;
+        runtimeState = data.runtime_state || null;
+        document.getElementById('logCountBadge').textContent = trafficLogs.length;
+        renderTrafficTable();
+        renderRuntimeState();
+        if (incoming.length > 0) {
+          selectTrafficLog(incoming[0].id);
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await fetchServerState();
+      if (trafficLogs.length === 0) {
+        await runFullDemo();
+      } else {
+        lastSeenLogId = trafficLogs[0].id;
+        selectTrafficLog(trafficLogs[0].id);
+      }
+      // Live polling every 1.5s so external requests from demo_client.py or iOS Simulator appear immediately!
+      setInterval(pollLiveExternalTraffic, 1500);
+    });
+  </script>
+</body>
+</html>

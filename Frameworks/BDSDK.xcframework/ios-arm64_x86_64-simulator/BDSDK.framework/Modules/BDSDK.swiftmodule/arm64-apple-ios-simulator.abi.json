@@ -1,0 +1,2610 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "BDSDK",
+    "printedName": "BDSDK",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BDSDKState",
+        "printedName": "BDSDKState",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "idle",
+            "printedName": "idle",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKState.Type) -> BDSDK.BDSDKState",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKState.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKState",
+                        "printedName": "BDSDK.BDSDKState",
+                        "usr": "c:@M@BDSDK@E@BDSDKState"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKState@BDSDKStateIdle",
+            "mangledName": "$s5BDSDK10BDSDKStateO4idleyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "loadingConfig",
+            "printedName": "loadingConfig",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKState.Type) -> BDSDK.BDSDKState",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKState.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKState",
+                        "printedName": "BDSDK.BDSDKState",
+                        "usr": "c:@M@BDSDK@E@BDSDKState"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKState@BDSDKStateLoadingConfig",
+            "mangledName": "$s5BDSDK10BDSDKStateO13loadingConfigyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 1
+          },
+          {
+            "kind": "Var",
+            "name": "waitingToStart",
+            "printedName": "waitingToStart",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKState.Type) -> BDSDK.BDSDKState",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKState.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKState",
+                        "printedName": "BDSDK.BDSDKState",
+                        "usr": "c:@M@BDSDK@E@BDSDKState"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKState@BDSDKStateWaitingToStart",
+            "mangledName": "$s5BDSDK10BDSDKStateO14waitingToStartyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 2
+          },
+          {
+            "kind": "Var",
+            "name": "running",
+            "printedName": "running",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKState.Type) -> BDSDK.BDSDKState",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKState.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKState",
+                        "printedName": "BDSDK.BDSDKState",
+                        "usr": "c:@M@BDSDK@E@BDSDKState"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKState@BDSDKStateRunning",
+            "mangledName": "$s5BDSDK10BDSDKStateO7runningyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 3
+          },
+          {
+            "kind": "Var",
+            "name": "disabled",
+            "printedName": "disabled",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKState.Type) -> BDSDK.BDSDKState",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKState.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKState",
+                        "printedName": "BDSDK.BDSDKState",
+                        "usr": "c:@M@BDSDK@E@BDSDKState"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKState@BDSDKStateDisabled",
+            "mangledName": "$s5BDSDK10BDSDKStateO8disabledyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 4
+          },
+          {
+            "kind": "Var",
+            "name": "failed",
+            "printedName": "failed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKState.Type) -> BDSDK.BDSDKState",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKState.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKState",
+                        "printedName": "BDSDK.BDSDKState",
+                        "usr": "c:@M@BDSDK@E@BDSDKState"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKState@BDSDKStateFailed",
+            "mangledName": "$s5BDSDK10BDSDKStateO6failedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 5
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "BDSDK.BDSDKState?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:5BDSDK10BDSDKStateO8rawValueACSgSi_tcfc",
+            "mangledName": "$s5BDSDK10BDSDKStateO8rawValueACSgSi_tcfc",
+            "moduleName": "BDSDK",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:5BDSDK10BDSDKStateO8rawValueSivp",
+            "mangledName": "$s5BDSDK10BDSDKStateO8rawValueSivp",
+            "moduleName": "BDSDK",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:5BDSDK10BDSDKStateO8rawValueSivg",
+                "mangledName": "$s5BDSDK10BDSDKStateO8rawValueSivg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@M@BDSDK@E@BDSDKState",
+        "mangledName": "$s5BDSDK10BDSDKStateO",
+        "moduleName": "BDSDK",
+        "objc_name": "BDSDKState",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BDSDKGameCenterEvent",
+        "printedName": "BDSDKGameCenterEvent",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "opened",
+            "printedName": "opened",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKGameCenterEvent.Type) -> BDSDK.BDSDKGameCenterEvent",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKGameCenterEvent",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent",
+                    "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKGameCenterEvent",
+                        "printedName": "BDSDK.BDSDKGameCenterEvent",
+                        "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent@BDSDKGameCenterEventOpened",
+            "mangledName": "$s5BDSDK20BDSDKGameCenterEventO6openedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "closed",
+            "printedName": "closed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKGameCenterEvent.Type) -> BDSDK.BDSDKGameCenterEvent",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKGameCenterEvent",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent",
+                    "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKGameCenterEvent",
+                        "printedName": "BDSDK.BDSDKGameCenterEvent",
+                        "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent@BDSDKGameCenterEventClosed",
+            "mangledName": "$s5BDSDK20BDSDKGameCenterEventO6closedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 1
+          },
+          {
+            "kind": "Var",
+            "name": "failed",
+            "printedName": "failed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKGameCenterEvent.Type) -> BDSDK.BDSDKGameCenterEvent",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKGameCenterEvent",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent",
+                    "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKGameCenterEvent",
+                        "printedName": "BDSDK.BDSDKGameCenterEvent",
+                        "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent@BDSDKGameCenterEventFailed",
+            "mangledName": "$s5BDSDK20BDSDKGameCenterEventO6failedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 2
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "BDSDK.BDSDKGameCenterEvent?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKGameCenterEvent",
+                    "printedName": "BDSDK.BDSDKGameCenterEvent",
+                    "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:5BDSDK20BDSDKGameCenterEventO8rawValueACSgSi_tcfc",
+            "mangledName": "$s5BDSDK20BDSDKGameCenterEventO8rawValueACSgSi_tcfc",
+            "moduleName": "BDSDK",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:5BDSDK20BDSDKGameCenterEventO8rawValueSivp",
+            "mangledName": "$s5BDSDK20BDSDKGameCenterEventO8rawValueSivp",
+            "moduleName": "BDSDK",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:5BDSDK20BDSDKGameCenterEventO8rawValueSivg",
+                "mangledName": "$s5BDSDK20BDSDKGameCenterEventO8rawValueSivg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent",
+        "mangledName": "$s5BDSDK20BDSDKGameCenterEventO",
+        "moduleName": "BDSDK",
+        "objc_name": "BDSDKGameCenterEvent",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BDSDKManager",
+        "printedName": "BDSDKManager",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "shared",
+            "printedName": "shared",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BDSDKManager",
+                "printedName": "BDSDK.BDSDKManager",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKManager"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(cpy)shared",
+            "mangledName": "$s5BDSDK12BDSDKManagerC6sharedACvpZ",
+            "moduleName": "BDSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKManager",
+                    "printedName": "BDSDK.BDSDKManager",
+                    "usr": "c:@M@BDSDK@objc(cs)BDSDKManager"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(cm)shared",
+                "mangledName": "$s5BDSDK12BDSDKManagerC6sharedACvgZ",
+                "moduleName": "BDSDK",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sdkVersion",
+            "printedName": "sdkVersion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(cpy)sdkVersion",
+            "mangledName": "$s5BDSDK12BDSDKManagerC10sdkVersionSSvpZ",
+            "moduleName": "BDSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(cm)sdkVersion",
+                "mangledName": "$s5BDSDK12BDSDKManagerC10sdkVersionSSvgZ",
+                "moduleName": "BDSDK",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "state",
+            "printedName": "state",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BDSDKState",
+                "printedName": "BDSDK.BDSDKState",
+                "usr": "c:@M@BDSDK@E@BDSDKState"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(py)state",
+            "mangledName": "$s5BDSDK12BDSDKManagerC5stateAA10BDSDKStateOvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKState",
+                    "printedName": "BDSDK.BDSDKState",
+                    "usr": "c:@M@BDSDK@E@BDSDKState"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)state",
+                "mangledName": "$s5BDSDK12BDSDKManagerC5stateAA10BDSDKStateOvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "configuration",
+            "printedName": "configuration",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "BDSDK.BDSDKConfiguration?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKConfiguration",
+                    "printedName": "BDSDK.BDSDKConfiguration",
+                    "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(py)configuration",
+            "mangledName": "$s5BDSDK12BDSDKManagerC13configurationAA18BDSDKConfigurationCSgvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "BDSDK.BDSDKConfiguration?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKConfiguration",
+                        "printedName": "BDSDK.BDSDKConfiguration",
+                        "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)configuration",
+                "mangledName": "$s5BDSDK12BDSDKManagerC13configurationAA18BDSDKConfigurationCSgvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BDSDKManager",
+                "printedName": "BDSDK.BDSDKManager",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKManager"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)init",
+            "mangledName": "$s5BDSDK12BDSDKManagerCACycfc",
+            "moduleName": "BDSDK",
+            "overriding": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Convenience",
+              "Override",
+              "AccessControl"
+            ],
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "initialize",
+            "printedName": "initialize(launchOptions:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[UIKit.UIApplication.LaunchOptionsKey : Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[UIKit.UIApplication.LaunchOptionsKey : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LaunchOptionsKey",
+                        "printedName": "UIKit.UIApplication.LaunchOptionsKey",
+                        "usr": "c:@T@UIApplicationLaunchOptionsKey"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((BDSDK.BDSDKConfiguration?, Foundation.NSError?) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(BDSDK.BDSDKConfiguration?, Foundation.NSError?) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(BDSDK.BDSDKConfiguration?, Foundation.NSError?)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "BDSDK.BDSDKConfiguration?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "BDSDKConfiguration",
+                                "printedName": "BDSDK.BDSDKConfiguration",
+                                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "Foundation.NSError?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "NSError",
+                                "printedName": "Foundation.NSError",
+                                "usr": "c:objc(cs)NSError"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)initializeWithLaunchOptions:completion:",
+            "mangledName": "$s5BDSDK12BDSDKManagerC10initialize13launchOptions10completionySDySo019UIApplicationLaunchE3KeyaypGSg_yAA18BDSDKConfigurationCSg_So7NSErrorCSgtcSgtF",
+            "moduleName": "BDSDK",
+            "objc_name": "initializeWithLaunchOptions:completion:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "openGameCenter",
+            "printedName": "openGameCenter(from:callback:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((BDSDK.BDSDKGameCenterEvent, Foundation.NSError?) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(BDSDK.BDSDKGameCenterEvent, Foundation.NSError?) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(BDSDK.BDSDKGameCenterEvent, Foundation.NSError?)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "BDSDKGameCenterEvent",
+                            "printedName": "BDSDK.BDSDKGameCenterEvent",
+                            "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "Foundation.NSError?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "NSError",
+                                "printedName": "Foundation.NSError",
+                                "usr": "c:objc(cs)NSError"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)openGameCenterFromViewController:callback:",
+            "mangledName": "$s5BDSDK12BDSDKManagerC14openGameCenter4from8callbackySo16UIViewControllerC_yAA09BDSDKGameE5EventO_So7NSErrorCSgtcSgtF",
+            "moduleName": "BDSDK",
+            "objc_name": "openGameCenterFromViewController:callback:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "openGameCenter",
+            "printedName": "openGameCenter(callback:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((BDSDK.BDSDKGameCenterEvent, Foundation.NSError?) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(BDSDK.BDSDKGameCenterEvent, Foundation.NSError?) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(BDSDK.BDSDKGameCenterEvent, Foundation.NSError?)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "BDSDKGameCenterEvent",
+                            "printedName": "BDSDK.BDSDKGameCenterEvent",
+                            "usr": "c:@M@BDSDK@E@BDSDKGameCenterEvent"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "Foundation.NSError?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "NSError",
+                                "printedName": "Foundation.NSError",
+                                "usr": "c:objc(cs)NSError"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)openGameCenterWithCallback:",
+            "mangledName": "$s5BDSDK12BDSDKManagerC14openGameCenter8callbackyyAA09BDSDKGameE5EventO_So7NSErrorCSgtcSg_tF",
+            "moduleName": "BDSDK",
+            "objc_name": "openGameCenterWithCallback:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handleAttribution",
+            "printedName": "handleAttribution(url:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKManager(im)handleAttributionURL:",
+            "mangledName": "$s5BDSDK12BDSDKManagerC17handleAttribution3urlSb10Foundation3URLV_tF",
+            "moduleName": "BDSDK",
+            "objc_name": "handleAttributionURL:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "DiscardableResult",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@BDSDK@objc(cs)BDSDKManager",
+        "mangledName": "$s5BDSDK12BDSDKManagerC",
+        "moduleName": "BDSDK",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjCMembers",
+          "RawDocComment",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BDSDKConfiguration",
+        "printedName": "BDSDKConfiguration",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "sdkEnabled",
+            "printedName": "sdkEnabled",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)sdkEnabled",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC10sdkEnabledSbvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)sdkEnabled",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC10sdkEnabledSbvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "startDelay",
+            "printedName": "startDelay",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)startDelay",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC10startDelaySdvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)startDelay",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC10startDelaySdvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "activationDay",
+            "printedName": "activationDay",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)activationDay",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC13activationDaySivp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)activationDay",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC13activationDaySivg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "activationLevel",
+            "printedName": "activationLevel",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)activationLevel",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC15activationLevelSivp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)activationLevel",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC15activationLevelSivg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "skyAppID",
+            "printedName": "skyAppID",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)skyAppID",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC8skyAppIDSSvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)skyAppID",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC8skyAppIDSSvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "skySiteID",
+            "printedName": "skySiteID",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)skySiteID",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC9skySiteIDSSvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)skySiteID",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC9skySiteIDSSvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "gameCenterURL",
+            "printedName": "gameCenterURL",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)gameCenterURL",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC13gameCenterURL10Foundation0E0VSgvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.URL?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)gameCenterURL",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC13gameCenterURL10Foundation0E0VSgvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rawValues",
+            "printedName": "rawValues",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(py)rawValues",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationC9rawValuesSDySSypGvp",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)rawValues",
+                "mangledName": "$s5BDSDK18BDSDKConfigurationC9rawValuesSDySSypGvg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BDSDKConfiguration",
+                "printedName": "BDSDK.BDSDKConfiguration",
+                "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration(im)init",
+            "mangledName": "$s5BDSDK18BDSDKConfigurationCACycfc",
+            "moduleName": "BDSDK",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@BDSDK@objc(cs)BDSDKConfiguration",
+        "mangledName": "$s5BDSDK18BDSDKConfigurationC",
+        "moduleName": "BDSDK",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjCMembers",
+          "RawDocComment",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BDSDKErrorCode",
+        "printedName": "BDSDKErrorCode",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "invalidAppID",
+            "printedName": "invalidAppID",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeInvalidAppID",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO12invalidAppIDyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "invalidEndpoint",
+            "printedName": "invalidEndpoint",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeInvalidEndpoint",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO15invalidEndpointyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 1
+          },
+          {
+            "kind": "Var",
+            "name": "network",
+            "printedName": "network",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeNetwork",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO7networkyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 2
+          },
+          {
+            "kind": "Var",
+            "name": "invalidResponse",
+            "printedName": "invalidResponse",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeInvalidResponse",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO15invalidResponseyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 3
+          },
+          {
+            "kind": "Var",
+            "name": "notInitialized",
+            "printedName": "notInitialized",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeNotInitialized",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO14notInitializedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 4
+          },
+          {
+            "kind": "Var",
+            "name": "gameCenterUnavailable",
+            "printedName": "gameCenterUnavailable",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeGameCenterUnavailable",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO21gameCenterUnavailableyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 5
+          },
+          {
+            "kind": "Var",
+            "name": "presentationFailed",
+            "printedName": "presentationFailed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodePresentationFailed",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO18presentationFailedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 6
+          },
+          {
+            "kind": "Var",
+            "name": "initializationDisabled",
+            "printedName": "initializationDisabled",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeInitializationDisabled",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO22initializationDisabledyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 7
+          },
+          {
+            "kind": "Var",
+            "name": "activationDayNotReached",
+            "printedName": "activationDayNotReached",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(BDSDK.BDSDKErrorCode.Type) -> BDSDK.BDSDKErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "BDSDK.BDSDKErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "BDSDKErrorCode",
+                        "printedName": "BDSDK.BDSDKErrorCode",
+                        "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@BDSDK@E@BDSDKErrorCode@BDSDKErrorCodeActivationDayNotReached",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO23activationDayNotReachedyA2CmF",
+            "moduleName": "BDSDK",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "fixedbinaryorder": 8
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "BDSDK.BDSDKErrorCode?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BDSDKErrorCode",
+                    "printedName": "BDSDK.BDSDKErrorCode",
+                    "usr": "c:@M@BDSDK@E@BDSDKErrorCode"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:5BDSDK14BDSDKErrorCodeO8rawValueACSgSi_tcfc",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO8rawValueACSgSi_tcfc",
+            "moduleName": "BDSDK",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:5BDSDK14BDSDKErrorCodeO8rawValueSivp",
+            "mangledName": "$s5BDSDK14BDSDKErrorCodeO8rawValueSivp",
+            "moduleName": "BDSDK",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:5BDSDK14BDSDKErrorCodeO8rawValueSivg",
+                "mangledName": "$s5BDSDK14BDSDKErrorCodeO8rawValueSivg",
+                "moduleName": "BDSDK",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@M@BDSDK@E@BDSDKErrorCode",
+        "mangledName": "$s5BDSDK14BDSDKErrorCodeO",
+        "moduleName": "BDSDK",
+        "objc_name": "BDSDKErrorCode",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "WebKit",
+        "printedName": "WebKit",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BDSDK"
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 372,
+      "length": 13,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 395,
+      "length": 14,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 419,
+      "length": 7,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 436,
+      "length": 8,
+      "value": "4"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 454,
+      "length": 6,
+      "value": "5"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 557,
+      "length": 6,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 573,
+      "length": 6,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "StringLiteral",
+      "offset": 1146,
+      "length": 7,
+      "value": "\"1.0.0\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDK.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1682,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKConfigService.swift",
+      "kind": "StringLiteral",
+      "offset": 224,
+      "length": 16,
+      "value": "\"BDSDKConfigURL\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKConfigService.swift",
+      "kind": "StringLiteral",
+      "offset": 286,
+      "length": 49,
+      "value": "\"https:\/\/api.rabigame.fun\/api\/v1\/sky-mobi-config\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 99,
+      "length": 4,
+      "value": "1001"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 131,
+      "length": 4,
+      "value": "1002"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155,
+      "length": 4,
+      "value": "1003"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 187,
+      "length": 4,
+      "value": "1004"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 218,
+      "length": 4,
+      "value": "1005"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 256,
+      "length": 4,
+      "value": "1006"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 291,
+      "length": 4,
+      "value": "1007"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 330,
+      "length": 4,
+      "value": "1008"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 370,
+      "length": 4,
+      "value": "1009"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKError.swift",
+      "kind": "StringLiteral",
+      "offset": 420,
+      "length": 20,
+      "value": "\"com.rabigame.bdsdk\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKGameCenterViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 251,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKStatsService.swift",
+      "kind": "StringLiteral",
+      "offset": 181,
+      "length": 15,
+      "value": "\"BDSDKStatsURL\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKStatsService.swift",
+      "kind": "StringLiteral",
+      "offset": 242,
+      "length": 53,
+      "value": "\"https:\/\/api.rabigame.fun\/api\/v1\/sky-mobi-stats\/data\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKStatsService.swift",
+      "kind": "StringLiteral",
+      "offset": 344,
+      "length": 39,
+      "value": "\"com.rabigame.bdsdk.fallback-device-id\""
+    },
+    {
+      "filePath": "\/Users\/hanchao\/Desktop\/Workspace\/h5-ads\/ios\/bdsdk\/Sources\/BDSDK\/BDSDKUsageDayTracker.swift",
+      "kind": "StringLiteral",
+      "offset": 219,
+      "length": 40,
+      "value": "\"com.rabigame.bdsdk.first-use-timestamp\""
+    }
+  ]
+}
