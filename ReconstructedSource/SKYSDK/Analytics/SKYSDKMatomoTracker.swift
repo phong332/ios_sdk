@@ -14,16 +14,14 @@ import UIKit
     case error = 50
 }
 
-@objc public protocol MLogger {
+public protocol MLogger {
     func log(_ message: @autoclosure () -> String, with level: LogLevel, file: String, function: String, line: Int)
 }
 
-@objcMembers
 public final class DisabledMLogger: NSObject, MLogger {
     public func log(_ message: @autoclosure () -> String, with level: LogLevel, file: String, function: String, line: Int) {}
 }
 
-@objcMembers
 public final class DefaultMLogger: NSObject, MLogger {
     private let dispatchQueue = DispatchQueue(label: "MatomoTracker.DefaultMLogger")
     private let minLevel: LogLevel
@@ -199,7 +197,6 @@ public protocol Queue {
     func remove(events: [Event], completion: @escaping () -> Void)
 }
 
-@objcMembers
 public final class MemoryQueue: NSObject, Queue {
     private var items: [Event] = []
     public var eventCount: Int { items.count }
@@ -264,7 +261,6 @@ public final class URLSessionDispatcher: Dispatcher {
 }
 
 /// Type [27] @ 0x085c78 (0x01d72c..0x028f20) [M]
-@objcMembers
 public final class MatomoTracker: NSObject {
     public static let sdkVersion = "7.8.0"
 

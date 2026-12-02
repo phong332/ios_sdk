@@ -19,6 +19,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import socket
 import time
 from urllib.parse import parse_qs, urlparse
 
@@ -1450,12 +1451,30 @@ class BDSDKMockRequestHandler(BaseHTTPRequestHandler):
         return results
 
 
+def detect_lan_ipv4() -> str | None:
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.connect(("8.8.8.8", 80))
+        ip = sock.getsockname()[0]
+        sock.close()
+        return ip
+    except Exception:
+        return None
+
+
 def run_server(host: str = "127.0.0.1", port: int = 8787) -> None:
     httpd = ThreadingHTTPServer((host, port), BDSDKMockRequestHandler)
+    lan_ip = detect_lan_ipv4()
+    display_host = "127.0.0.1" if host == "0.0.0.0" else host
     print("======================================================================", flush=True)
     print(f" [BDSDK & SKYSDK Visual Demo Server v3.0] Listening on http://{host}:{port}", flush=True)
     print("======================================================================", flush=True)
-    print(f"  * VISUAL HTML DASHBOARD : http://{host}:{port}/", flush=True)
+    print(f"  * VISUAL HTML DASHBOARD : http://{display_host}:{port}/", flush=True)
+    print(f"  * PRINTABLE A4 REPORT   : http://{display_host}:{port}/report", flush=True)
+    if host == "0.0.0.0" and lan_ip:
+        print(f"  * iPHONE REAL-DEVICE URL: http://{lan_ip}:{port}  (enter on iPhone app)", flush=True)
+    elif lan_ip:
+        print(f"  * Tip for real iPhone   : restart with --host 0.0.0.0 --port {port} (LAN IP: {lan_ip})", flush=True)
     print("======================================================================", flush=True)
     try:
         httpd.serve_forever()

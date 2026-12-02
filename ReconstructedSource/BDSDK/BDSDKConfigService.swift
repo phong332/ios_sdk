@@ -181,12 +181,13 @@ protocol BDSDKConfigLoading {
 final class BDSDKConfigService: BDSDKConfigLoading {
     /// Constants from arm64-apple-ios.abi.json lines 2491..2503 [M]
     private static let infoPlistURLKey = "BDSDKConfigURL"
+    private static let runtimeServerBaseURLKey = "BDSDKDemoServerBaseURL"
     private static let defaultEndpointString = "https://api.rabigame.fun/api/v1/sky-mobi-config"
 
     /// Fields from __swift5_fieldmd @ 0x086ac8 [M]
     private let session: URLSession
     private let bundle: Bundle
-    private let endpoint: URL?
+    private let explicitEndpoint: URL?
 
     /// sub_008fc8 (0x008fc8..0x0092fc) [M]
     init(
@@ -196,19 +197,31 @@ final class BDSDKConfigService: BDSDKConfigLoading {
     ) {
         self.session = session
         self.bundle = bundle
-        if let explicitEndpoint = endpoint {
-            self.endpoint = explicitEndpoint
-        } else if let customURLString = bundle.object(forInfoDictionaryKey: Self.infoPlistURLKey) as? String,
-                  let customURL = URL(string: customURLString) {
-            self.endpoint = customURL
-        } else {
-            self.endpoint = URL(string: Self.defaultEndpointString)
+        self.explicitEndpoint = endpoint
+    }
+
+    private func resolveEndpoint() -> URL? {
+        if let explicitEndpoint = explicitEndpoint {
+            return explicitEndpoint
         }
+        if let runtimeBase = UserDefaults.standard.string(forKey: Self.runtimeServerBaseURLKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           !runtimeBase.isEmpty {
+            let trimmed = runtimeBase.hasSuffix("/") ? String(runtimeBase.dropLast()) : runtimeBase
+            if let url = URL(string: "\(trimmed)/api/v1/sky-mobi-config") {
+                return url
+            }
+        }
+        if let customURLString = bundle.object(forInfoDictionaryKey: Self.infoPlistURLKey) as? String,
+           let customURL = URL(string: customURLString) {
+            return customURL
+        }
+        return URL(string: Self.defaultEndpointString)
     }
 
     /// sub_0092fc (0x0092fc..0x009ed0) [M]
     func loadConfiguration(completion: @escaping (Result<BDSDKConfiguration, Error>) -> Void) {
-        guard let endpoint = endpoint else {
+        guard let endpoint = resolveEndpoint() else {
             completion(.failure(BDSDKError.make(.invalidEndpoint, message: "Invalid config endpoint")))
             return
         }

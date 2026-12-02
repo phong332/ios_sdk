@@ -10,13 +10,14 @@ protocol BDSDKStatsReporting {
 final class BDSDKStatsService: BDSDKStatsReporting {
     /// Constants from arm64-apple-ios.abi.json lines 2582..2600 [M]
     private static let infoPlistURLKey = "BDSDKStatsURL"
+    private static let runtimeServerBaseURLKey = "BDSDKDemoServerBaseURL"
     private static let defaultEndpointString = "https://api.rabigame.fun/api/v1/sky-mobi-stats/data"
     private static let fallbackDeviceIDKey = "com.rabigame.bdsdk.fallback-device-id"
 
     /// Fields from __swift5_fieldmd @ 0x086bbc [M]
     private let session: URLSession
     private let bundle: Bundle
-    private let endpoint: URL?
+    private let explicitEndpoint: URL?
     private let userDefaults: UserDefaults
 
     /// sub_00f180 (0x00f180..0x00f4e8) [M]
@@ -29,19 +30,31 @@ final class BDSDKStatsService: BDSDKStatsReporting {
         self.session = session
         self.bundle = bundle
         self.userDefaults = userDefaults
-        if let explicitEndpoint = endpoint {
-            self.endpoint = explicitEndpoint
-        } else if let customURLString = bundle.object(forInfoDictionaryKey: Self.infoPlistURLKey) as? String,
-                  let customURL = URL(string: customURLString) {
-            self.endpoint = customURL
-        } else {
-            self.endpoint = URL(string: Self.defaultEndpointString)
+        self.explicitEndpoint = endpoint
+    }
+
+    private func resolveEndpoint() -> URL? {
+        if let explicitEndpoint = explicitEndpoint {
+            return explicitEndpoint
         }
+        if let runtimeBase = userDefaults.string(forKey: Self.runtimeServerBaseURLKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           !runtimeBase.isEmpty {
+            let trimmed = runtimeBase.hasSuffix("/") ? String(runtimeBase.dropLast()) : runtimeBase
+            if let url = URL(string: "\(trimmed)/api/v1/sky-mobi-stats/data") {
+                return url
+            }
+        }
+        if let customURLString = bundle.object(forInfoDictionaryKey: Self.infoPlistURLKey) as? String,
+           let customURL = URL(string: customURLString) {
+            return customURL
+        }
+        return URL(string: Self.defaultEndpointString)
     }
 
     /// sub_00f4e8 (0x00f4e8..0x00fbdc) [M]
     func reportActivationStats() {
-        guard let endpoint = endpoint else { return }
+        guard let endpoint = resolveEndpoint() else { return }
         guard let packageName = bundle.bundleIdentifier, !packageName.isEmpty else { return }
         let appVersion = (bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? ""
 

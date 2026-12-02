@@ -152,7 +152,7 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
             viewModel.repository.uploadEventData(event, completion: nil)
 
         case "density":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             let scale = "\(UIScreen.main.scale)"
             print("WebSdk density: id:\(id) value:\(scale)")
             sendValueToJS(id: id, value: scale)
@@ -171,19 +171,19 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
             print("WebSdk print: \(param)")
 
         case "rollTo":
-            let length = Double("\(param["length"] ?? 0)") ?? 0
-            let scrollTime = Double("\(param["scrolltime"] ?? 0)") ?? 0
+            let length = Double("\(param["length"] ?? param["y"] ?? 0)") ?? 0
+            let scrollTime = Double("\(param["scrolltime"] ?? param["duration"] ?? 0)") ?? 0
             let delay = Double("\(param["delay"] ?? 0)") ?? 0
             let cb = "\(param["callback"] ?? "")"
             print("WebSdk rollTo length:\(length) scrolltime:\(scrollTime) delay:\(delay)")
             router?.performScroll(y: length, duration: scrollTime, delay: delay, callback: cb)
 
         case "rawScreenWidth":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             sendValueToJS(id: id, value: "\(UIScreen.main.bounds.width)")
 
         case "rawScreenHeight":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             sendValueToJS(id: id, value: "\(UIScreen.main.bounds.height)")
 
         case "clickTo":
@@ -195,7 +195,7 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
             router?.focusInteractiveRegion(CGRect(x: x, y: y, width: w, height: h))
 
         case "getScrollY":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             let y = webView?.scrollView.contentOffset.y ?? 0
             print("WebSdk getScrollY(\(id))")
             sendValueToJS(id: id, value: "\(y)")
@@ -260,7 +260,7 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
 
         switch type {
         case "uuid":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             let uuidKey = "webstorage.uuid" // 0x055acc [M]
             let uuid = defaults.string(forKey: uuidKey) ?? {
                 let fresh = UUID().uuidString
@@ -271,22 +271,31 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
             sendValueToJS(id: id, value: uuid)
 
         case "put", "putValue", "putStorageValue":
-            let key = "\(param["key1"] ?? "")"
-            let val = "\(param["key2"] ?? "")"
+            let key = "\(param["key1"] ?? param["key"] ?? "")"
+            let val = "\(param["key2"] ?? param["value"] ?? "")"
             print("WebStorage put key:\(key) value:\(val)")
             storageCache[key] = val
             defaults.set(val, forKey: "ws.storage.\(key)") // 0x0563ac [M]
 
         case "get", "getValue", "getStorageValue":
-            let id = "\(param["key1"] ?? "")"
-            let key = "\(param["key2"] ?? id)"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
+            let key = "\(param["key2"] ?? param["key"] ?? id)"
             let defVal = "\(param["key3"] ?? "")"
             let val = storageCache[key] ?? defaults.string(forKey: "ws.storage.\(key)") ?? defVal
             print("WebStorage get id:\(id) key:\(key) def:\(defVal) result:\(val)")
             sendValueToJS(id: id, value: val)
 
+        case "addTimeout":
+            let key = "\(param["key1"] ?? param["key"] ?? "default")"
+            let timeout = Double("\(param["key2"] ?? param["timeout"] ?? 86400)") ?? 86400
+            let nextCount = defaults.integer(forKey: "ws.storage.\(key).count") + 1
+            defaults.set(nextCount, forKey: "ws.storage.\(key).count")
+            defaults.set(timeout, forKey: "ws.storage.\(key).timeout")
+            defaults.set(Date().timeIntervalSince1970, forKey: "ws.storage.\(key).timeout.start")
+            print("WebStorage addTimeout key:\(key) count:\(nextCount) timeout:\(timeout)")
+
         case "density":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             sendValueToJS(id: id, value: "\(UIScreen.main.scale)")
 
         default:
@@ -308,13 +317,15 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
                 }
             }
         case "getCurrentUrl":
-            let id = "\(param["key1"] ?? "")"
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
             let currentURL = webView?.url?.absoluteString ?? ""
             sendValueToJS(id: id, value: currentURL)
         case "close":
             router?.closeWebContent()
         case "switchShowImage":
-            let enabled = ("\(param["key1"] ?? "0")" == "1")
+            let raw = param["key1"] ?? param["show"] ?? "0"
+            let str = "\(raw)".lowercased()
+            let enabled = (str == "1" || str == "true")
             router?.setImageBlocking(enabled: !enabled)
         case "timeout":
             let delayMs = Double("\(param["key1"] ?? 0)") ?? 0
@@ -336,8 +347,9 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
         let param = (body["parameter"] as? [String: Any]) ?? body
         switch type {
         case "setLoadProgress":
-            stateManager.bag["progress"] = param["key1"]
-            print("StateManager setLoadProgress = \(param["key1"] ?? "")")
+            let prog = param["key1"] ?? param["progress"]
+            stateManager.bag["progress"] = prog
+            print("StateManager setLoadProgress = \(prog ?? "")")
         case "setLoadType":
             stateManager.bag["loadType"] = param["key1"]
             print("StateManager setLoadType = \(param["key1"] ?? "")")

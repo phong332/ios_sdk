@@ -494,6 +494,10 @@ public final class HomeWebViewController: UIViewController, WKNavigationDelegate
         self.scrollCoordinator = WebScrollCoordinator(webView: wk)
     }
 
+    public func reloadConfig() {
+        viewModel.loadConfig()
+    }
+
     @objc private func handleEightHourTimerExpired(_ notification: Notification) {
         viewModel.loadConfig()
     }
@@ -683,12 +687,18 @@ public final class HomeWebViewController: UIViewController, WKNavigationDelegate
     }
 
     /// sub_05b230 & sub_05b768 (0x05b768..0x05b9c0) — Exact exeSearchAndClick wrapper [M]
-    /// Appends ";exeSearchAndClick()" if absent (0x05b82c ';', 0x05b850 '()', 0x05b8e0 '\n}') and injects at .atDocumentEnd [1] forMainFrameOnly [1] [M]
+    /// Appends ";exeSearchAndClick()" if not already invoking it (0x05b82c ';', 0x05b850 '()', 0x05b8e0 '\n}')
+    /// and injects at .atDocumentEnd [1] forMainFrameOnly [1] [M]
     private func injectExeSearchAndClickScript(_ scriptBody: String) {
-        let bodyWithCall = scriptBody.contains("exeSearchAndClick") ? scriptBody : "\(scriptBody);exeSearchAndClick()"
+        let trimmed = scriptBody.trimmingCharacters(in: .whitespacesAndNewlines)
+        let bodyWithCall = trimmed.hasSuffix("exeSearchAndClick()") ? scriptBody : "\(scriptBody)\n;exeSearchAndClick()"
         let wrapped = "if(window._loadFlag_ == undefined || window._loadFlag_==false){\n    window._loadFlag_=true;\n    \(bodyWithCall)\n}"
         let userScript = WKUserScript(source: wrapped, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+        webView?.configuration.userContentController.removeAllUserScripts()
         webView?.configuration.userContentController.addUserScript(userScript)
+        if let wk = webView, wk.url != nil, !wk.isLoading {
+            wk.evaluateJavaScript(wrapped, completionHandler: nil)
+        }
     }
 
     /// sub_0586dc (0x0586dc..0x058ae0) [M]

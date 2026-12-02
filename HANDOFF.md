@@ -27,11 +27,23 @@ python MockBackendServer/demo_client.py --server http://127.0.0.1:8787 --network
 - Printable A4/PDF Report: `http://127.0.0.1:8787/report`
 - iOS App (`BDSDKDemo/Info.plist` + `BDSDKDemo.xcodeproj/project.pbxproj`) and `ReconstructedSource/` are pre-wired to `http://127.0.0.1:8787` via `BDSDKConfigURL`, `BDSDKStatsURL`, `SKYSDKBaseURL`, and `SKYSDKMatomoURL`.
 
-## 3. Next Verifiable Step (Optional — Requires macOS / Xcode)
-Copy `ReconstructedSource/` to a macOS host with Xcode 15+ and run:
-```bash
-cd ReconstructedSource
-swift package dump-package
-xcodebuild -scheme BDSDK -destination 'generic/platform=iOS Simulator' build
-```
-And optionally point `BDSDKDemo/Info.plist` (`BDSDKConfigURL`, `BDSDKStatsURL`) at your LAN IP running `mock_server.py --host 0.0.0.0 --port 8787` for live iOS Simulator execution.
+## 3. Running Live Demo on a Physical iPhone Device (macOS + Xcode)
+1. **Start MockBackendServer listening on all LAN interfaces (on Mac/PC on the same WiFi / iPhone Hotspot):**
+   ```bash
+   python3 -u MockBackendServer/mock_server.py --host 0.0.0.0 --port 8787
+   ```
+   The terminal prints `iPHONE REAL-DEVICE URL: http://<LAN_IP>:8787` automatically. Open `http://127.0.0.1:8787/` in your Mac browser to display the live Dashboard.
+2. **Open `BDSDKDemo.xcodeproj` in Xcode (for full 4-endpoint Layer 1 + Layer 2 live interaction without any proxy):**
+   - Select Target `BDSDKDemo` -> `Signing & Capabilities`: change Team (`LAKFH9AXLV`) to your Apple ID Team and set a unique Bundle Identifier (e.g., `com.phong332.bdsdk.demo`).
+   - Under `General -> Frameworks, Libraries, and Embedded Content`: remove `BDSDK.xcframework`, then `File -> Add Package Dependencies -> Add Local... -> ReconstructedSource/` and add `BDSDK` to Target `BDSDKDemo`.
+   - Connect your iPhone via USB (enable **Settings -> Privacy & Security -> Developer Mode** on iOS 16+), select your iPhone in Xcode, and press **Run (`⌘R`)**.
+   - On first launch on iOS 14+, tap **Allow** on the Local Network permission prompt (`NSLocalNetworkUsageDescription`).
+3. **Live Presentation Controls right on the iPhone Screen:**
+   - Enter `http://<LAN_IP>:8787` in the **Mock Server URL** box and tap **Apply & Re-Init** (no Xcode rebuild needed when changing WiFi!).
+   - Tap **Reset 24h Cap** anytime to clear `HomeWebView_ItemExecStore_1` & `first-use-timestamp` and replay all 8 steps live on stage.
+   - *(Optional SwiftPM CLI check on macOS:)*
+     ```bash
+     cd ReconstructedSource
+     swift package dump-package
+     xcodebuild -scheme BDSDK -destination 'generic/platform=iOS Simulator' build
+     ```

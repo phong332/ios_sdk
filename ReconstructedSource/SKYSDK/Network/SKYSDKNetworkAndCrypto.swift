@@ -177,9 +177,9 @@ public final class AESUtils {
         }
         guard status == kCCSuccess else { return nil }
         output.count = moved
-        // sub_03f59c: strips trailing PKCS7 / zero padding bytes [M]
+        // sub_03f59c: strips trailing PKCS7 (1..8) / zero padding bytes [M]
         while let last = output.last, last == 0 || last <= 8 {
-            if last <= 8 && output.count >= Int(last) {
+            if last >= 1 && last <= 8 && output.count >= Int(last) {
                 let padRange = (output.count - Int(last))..<output.count
                 if output[padRange].allSatisfy({ $0 == last }) {
                     output.removeSubrange(padRange)
@@ -201,20 +201,33 @@ public enum ConfigAPI {
     case fetchConfig(body: ConfigRequest)
     case uploadEventData(body: DataEvent)
 
-    /// Info.plist override key for routing Layer 2 SKYSDK to local MockBackendServer (e.g. http://127.0.0.1:8787)
+    /// Info.plist & UserDefaults runtime override keys for routing Layer 2 SKYSDK to local/LAN MockBackendServer
     public static let infoPlistBaseURLKey = "SKYSDKBaseURL"
+    public static let runtimeServerBaseURLKey = "BDSDKDemoServerBaseURL"
 
     /// Default production base URL at __cstring 0x07bdc0 [M]
     public static let defaultBaseURLString = "https://oad.appplay.org"
 
-    /// Optional runtime override; if nil, checks Info.plist["SKYSDKBaseURL"] then falls back to defaultBaseURLString
-    public static var baseURLString: String = {
-        if let custom = Bundle.main.object(forInfoDictionaryKey: infoPlistBaseURLKey) as? String,
-           !custom.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return custom.trimmingCharacters(in: .whitespacesAndNewlines)
+    /// Dynamic resolver: checks UserDefaults["BDSDKDemoServerBaseURL"] first (live iPhone IP switcher),
+    /// then Info.plist["SKYSDKBaseURL"], then falls back to defaultBaseURLString.
+    public static var baseURLString: String {
+        get {
+            if let override = UserDefaults.standard.string(forKey: runtimeServerBaseURLKey)?
+                .trimmingCharacters(in: .whitespacesAndNewlines),
+               !override.isEmpty {
+                return override.hasSuffix("/") ? String(override.dropLast()) : override
+            }
+            if let custom = Bundle.main.object(forInfoDictionaryKey: infoPlistBaseURLKey) as? String,
+               !custom.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                let trimmed = custom.trimmingCharacters(in: .whitespacesAndNewlines)
+                return trimmed.hasSuffix("/") ? String(trimmed.dropLast()) : trimmed
+            }
+            return defaultBaseURLString
         }
-        return defaultBaseURLString
-    }()
+        set {
+            UserDefaults.standard.set(newValue, forKey: runtimeServerBaseURLKey)
+        }
+    }
 
     /// sub_03bee0 (0x03bee0..0x03c198) [M]
     public func makeNetworkRequest() -> NetworkRequest? {

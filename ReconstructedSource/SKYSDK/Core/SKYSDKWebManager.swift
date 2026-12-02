@@ -73,14 +73,21 @@ public final class SKYSDKWebManager: NSObject {
     private static let campaignNameKeys = ["campaign_name", "utm_campaign", "pk_campaign"]
     private static let campaignKeywordKeys = ["campaign_keyword", "utm_term", "pk_kwd"]
     private static let infoPlistMatomoURLKey = "SKYSDKMatomoURL"
+    private static let runtimeServerBaseURLKey = "BDSDKDemoServerBaseURL"
     private static let defaultMatomoEndpoint = "https://matomo.bearsplay.com/matomo.php" // 0x07c7a0 [M]
-    public static var matomoEndpoint: String = {
+    public static var matomoEndpoint: String {
+        if let override = UserDefaults.standard.string(forKey: runtimeServerBaseURLKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           !override.isEmpty {
+            let trimmed = override.hasSuffix("/") ? String(override.dropLast()) : override
+            return "\(trimmed)/matomo.php"
+        }
         if let custom = Bundle.main.object(forInfoDictionaryKey: infoPlistMatomoURLKey) as? String,
            !custom.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return custom.trimmingCharacters(in: .whitespacesAndNewlines)
         }
         return defaultMatomoEndpoint
-    }()
+    }
 
     /// 0x06ffac [M]
     public static let shared = SKYSDKWebManager()
@@ -199,6 +206,10 @@ public final class SKYSDKWebManager: NSObject {
 
     /// sub_0726e8 (0x0726e8..0x072d4c) [M]
     private func setupInvisibleWindow(for lineType: Int) {
+        if let existing = windows[lineType], let existingVC = existing.rootViewController as? HomeWebViewController {
+            existingVC.reloadConfig()
+            return
+        }
         matomoTracker?.track(
             eventWithCategory: "webView",
             action: "SetUp",

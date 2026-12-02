@@ -12,6 +12,10 @@
 	<string>http://127.0.0.1:8787/matomo.php</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Local BDSDK &amp; SKYSDK Demo Analytics Verification</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connect to the local MockBackendServer on your Mac/PC LAN during live SDK demo</string>
+	<key>UILaunchScreen</key>
+	<dict/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

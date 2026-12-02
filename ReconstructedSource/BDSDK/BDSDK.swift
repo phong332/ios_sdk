@@ -84,7 +84,7 @@ public final class BDSDKManager: NSObject {
         let work = { [weak self] in
             guard let self = self else { return }
             self.usageDayTracker.recordFirstUseIfNeeded()
-            if !self.hasReportedActive {
+            if !self.hasReportedActive || UserDefaults.standard.string(forKey: "BDSDKDemoServerBaseURL") != nil {
                 self.hasReportedActive = true
                 self.statsReporter.reportActivationStats()
             }
