@@ -645,10 +645,17 @@ public final class HomeWebViewController: UIViewController, WKNavigationDelegate
             let rawProps: [[String: Any]] = cookies.compactMap { cookie in
                 guard let props = cookie.properties else { return nil }
                 var mapped: [String: Any] = [:]
-                for (k, v) in props { mapped[k.rawValue] = v }
-                return mapped
+                for (k, v) in props {
+                    if let url = v as? URL {
+                        mapped[k.rawValue] = url.absoluteString
+                    } else if v is String || v is NSNumber || v is Date || v is Data || v is Bool {
+                        mapped[k.rawValue] = v
+                    }
+                }
+                return mapped.isEmpty ? nil : mapped
             }
-            if let plistData = try? PropertyListSerialization.data(fromPropertyList: rawProps, format: .binary, options: 0) {
+            if PropertyListSerialization.propertyList(rawProps, isValidFor: .binary),
+               let plistData = try? PropertyListSerialization.data(fromPropertyList: rawProps, format: .binary, options: 0) {
                 UserDefaults.standard.set(plistData, forKey: key)
                 UserDefaults.standard.synchronize()
             }

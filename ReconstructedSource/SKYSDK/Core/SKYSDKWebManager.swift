@@ -171,7 +171,11 @@ public final class SKYSDKWebManager: NSObject {
         let tracker = MatomoTracker(siteId: siteId, baseURL: url, userAgent: nil)
         UserDefaults.standard.set(false, forKey: "PiwikOptOutKey")
         UserDefaults.standard.synchronize()
-        tracker.MLogger = isLogEnabled ? DefaultMLogger(minLevel: .verbose) : DisabledMLogger()
+        if isLogEnabled {
+            tracker.MLogger = DefaultMLogger(minLevel: .verbose)
+        } else {
+            tracker.MLogger = DisabledMLogger()
+        }
         self.matomoTracker = tracker
 
         if let pending = pendingCampaign {

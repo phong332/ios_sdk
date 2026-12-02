@@ -60,7 +60,7 @@ final class BDSDKGameCenterViewController: UIViewController, WKNavigationDelegat
 
     /// 0x00ec3c..0x00ed1c [M]
     @objc private func close() {
-        dismiss(animated: true) { [ callback] in
+        dismiss(animated: true) { [callback] in
             callback(.closed, nil)
         }
     }

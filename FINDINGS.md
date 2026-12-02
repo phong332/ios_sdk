@@ -192,37 +192,32 @@ Compiled from `/Users/hanchao/Desktop/Workspace/h5-ads/ios/bdsdk/Sources/BDSDK/`
 
 ### 2. Mock Backend Server & End-to-End Verification Suite (`MockBackendServer/`)
 
-| File Path | Purpose | SHA-256 (`[M]`) |
-|---|---|---|
-| `MockBackendServer/crypto_codec.py` | Pure-Python standard-library implementation of `AES-128-ECB + PKCS7 + HMAC-SHA256` (`key = "x7fG^9!pQ2#Lk@8z"`) and `DES-ECB + PKCS7` (`key = "MKLPPSS_"`). | `cd56e117281384b56071c328cf80b0dcf41d367ae154d9ac3da2659468013404` |
-| `MockBackendServer/mock_server.py` | Local HTTP server implementing all Layer 1 (`BDSDK`) and Layer 2 (`SKYSDK`) endpoints plus live visual dashboard APIs (`/`, `/api/dashboard/state`, `/api/dashboard/config`, `/api/dashboard/simulate`, `/api/dashboard/crypto`). | `0b4e574de4ab6d3e2938db45c17a491b059dd2c5b44df3de8af3dec1f1262e65` |
-| `MockBackendServer/dashboard.html` | Interactive HTML Visual Control Center, 8-step architecture pipeline, iOS InvisibleWindow X-Ray simulator, live packet hex inspector (`HMAC-SHA256[0..32] \|\| AES-128-ECB[32..end]`), and Crypto Playground. | `57cc337585631d04744c361f76acefb814175d38a492b6a81c8c68e368adda34` |
-| `MockBackendServer/verify_flow.py` | Automated 11-step end-to-end client/server & visual dashboard verification harness exercising every gate, endpoint, and cipher. | `3f7e57ff02c496526703ce1ef975dd4d00880d1b7d6f87bd3d97a43abbce937a` |
+| File Path | Purpose |
+|---|---|
+| `MockBackendServer/crypto_codec.py` | Pure-Python standard-library implementation of `AES-128-ECB + PKCS7 + HMAC-SHA256` (`key = "x7fG^9!pQ2#Lk@8z"`) and `DES-ECB + PKCS7` (`key = "MKLPPSS_"`). |
+| `MockBackendServer/mock_server.py` | Local HTTP server implementing all Layer 1 (`BDSDK`) & Layer 2 (`SKYSDK`) endpoints, Server-Side Policy Rule Engine (`blocked_countries`, `review_versions`, `isWifiRun`, `min_ram_mb`), 4-channel `exeSearchAndClick()` demo JS, LAN IPv4 auto-detection banner, and live dashboard APIs. |
+| `MockBackendServer/demo_client.py` | Standalone live TCP/HTTP client exercising the full 8-step protocol with `--country`, `--app-version`, `--network-type`, `--reset`, and local `UserDefaults` persistence. |
+| `MockBackendServer/dashboard.html` | Interactive HTML Visual Control Center, Server Policy Rule controls, 8-step architecture pipeline, iOS InvisibleWindow X-Ray simulator, live packet hex inspector (`HMAC-SHA256[0..32] \|\| AES-128-ECB[32..end]`), and Crypto Playground. |
+| `MockBackendServer/verify_flow.py` | Automated **16-check** end-to-end live client/server, policy rule engine, crypto, forensics, report, SwiftPM & dashboard verification harness. |
 
 ### 3. Build / Run Commands & Verification Status
 
-1. **Run the automated 10-step end-to-end verification suite**:
+1. **Run the automated 16-check end-to-end verification suite**:
    ```powershell
    python MockBackendServer/verify_flow.py
    ```
-   Observed output (`[M]`): `=== ALL 10 END-TO-END PROTOCOL & CRYPTO CHECKS PASSED ===` (Exit code `0`).
+   Observed output (`[M]`): `=== ALL 16 END-TO-END LIVE CLIENT-SERVER, POLICY ENGINE, CRYPTO, FORENSICS & SWIFTPM CHECKS PASSED ===` (Exit code `0`).
 
-2. **Start the standalone Mock Backend Server for live iOS simulator/device or curl demo**:
+2. **Start the standalone Mock Backend Server for live iOS Simulator / physical iPhone LAN demo**:
    ```powershell
-   python MockBackendServer/mock_server.py --host 0.0.0.0 --port 8080
+   python -u MockBackendServer/mock_server.py --host 0.0.0.0 --port 8787
    ```
-   To point `BDSDKDemo` at the local Mock Backend Server without binary patching, add the two documented override keys to `BDSDKDemo/Info.plist`:
-   ```xml
-   <key>BDSDKConfigURL</key>
-   <string>http://127.0.0.1:8080/api/v1/sky-mobi-config</string>
-   <key>BDSDKStatsURL</key>
-   <string>http://127.0.0.1:8080/api/v1/sky-mobi-stats/data</string>
-   ```
+   `BDSDKDemo/Info.plist` is pre-wired with `BDSDKConfigURL`, `BDSDKStatsURL`, `SKYSDKBaseURL`, `SKYSDKMatomoURL`, `NSLocalNetworkUsageDescription`, `NSUserTrackingUsageDescription`, `UILaunchScreen`, and `NSAppTransportSecurity`, and `BDSDKDemo/ViewController.swift` provides a live **Mock Server URL** input + **Apply & Re-Init** + **Reset 24h Cap** bar on the iPhone screen.
 
 ### 4. Four-Bucket Audit Summary
-- **What you told me**: Decompose all logic of `BDSDK` and reconstruct both the complete SDK source code and a working Backend Server for an authentic demo and high-quality technical report.
-- **What was measured (`[M]`)**: All 1310 defined Mach-O symbols, 88 Swift type descriptors (`__swift5_types`), field descriptors (`__swift5_fieldmd`), Objective-C class/method tables, hardcoded endpoints (`api.rabigame.fun`, `oad.appplay.org`, `matomo.bearsplay.com`), exact cryptographic keys (`"x7fG^9!pQ2#Lk@8z"`, `"MKLPPSS_"`), packet layout (`HMAC-SHA256[0..32] || AES-128-ECB-PKCS7[32..end]`), and 10/10 live mock server protocol roundtrips.
-- **What was assumed**: Server-side business logic values inside `mock_server.py` (such as specific demo `uid`, `WebConfigItem` URLs, and demo JS payload contents) are representative fixtures matching the exact measured binary schemas.
+- **What you told me**: Decompose all logic of `BDSDK` and reconstruct both the complete SDK source code, technical report, and a working Backend Server for an authentic live demo (including real iPhone device testing).
+- **What was measured (`[M]`)**: All 1310 defined Mach-O symbols, 88 Swift type descriptors (`__swift5_types`), field descriptors (`__swift5_fieldmd`), Objective-C class/method tables, hardcoded endpoints (`api.rabigame.fun`, `oad.appplay.org`, `matomo.bearsplay.com`), exact cryptographic keys (`"x7fG^9!pQ2#Lk@8z"`, `"MKLPPSS_"`), packet layout (`HMAC-SHA256[0..32] || AES-128-ECB-PKCS7[32..end]`), exact ARM64 opcodes (`28800.0s`, `86400.0s`, `alpha=0.0`, `level=+1000.0`, `FCMP/FCSEL` Aspect-Fill `max(scaleX, scaleY)`), and **16/16** live mock server & client verification checks.
+- **What was assumed**: Server-side business logic values inside `mock_server.py` (such as specific demo `uid`, `WebConfigItem` URLs, Policy Rules, and benign 4-channel `exeSearchAndClick()` JS payload) are representative fixtures matching the exact measured binary schemas.
 - **What was not verified at runtime**: Compilation and execution on a physical iOS device / Xcode Simulator (`xcodebuild`), because the current host environment is Windows (`win32`).
 
 

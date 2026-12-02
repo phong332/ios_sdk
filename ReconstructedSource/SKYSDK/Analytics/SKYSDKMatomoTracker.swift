@@ -267,7 +267,7 @@ public final class MatomoTracker: NSObject {
     private let dispatcher: Dispatcher
     private var queue: Queue
     private let siteId: String
-    public var MLogger: MLogger = DefaultMLogger(minLevel: .warning)
+    public var MLogger: SKYSDK.MLogger = DefaultMLogger(minLevel: .warning)
     public var contentBase: URL?
     /// Measured @ 0x01fd04: UserDefaults key "PiwikOptOutKey" (overridden to false by SKYSDKWebManager @ 0x0704a0) [M]
     public var isOptedOut: Bool {
