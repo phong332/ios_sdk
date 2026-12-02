@@ -12,6 +12,10 @@ public protocol HomeWebViewRouting: AnyObject {
     func closeWebContent()
     func setImageBlocking(enabled: Bool)
     func didCompleteCurrentItem()
+    func pauseWebContent()
+    func resumeWebContent()
+    func pauseTimers()
+    func resumeTimers()
 }
 
 public protocol HomeWebViewStateListener: AnyObject {
@@ -772,7 +776,43 @@ public final class HomeWebViewController: UIViewController, WKNavigationDelegate
         itemScheduler?.runNext()
     }
 
+    /// 0x052ef8 (OBJC:stopLoading) [M]
+    public func pauseWebContent() {
+        DispatchQueue.main.async { [weak self] in
+            self?.webView?.stopLoading()
+            self?.itemScheduler?.stop()
+        }
+    }
+
+    /// sub_05cf08 (0x052f5c) [M]
+    public func resumeWebContent() {
+        DispatchQueue.main.async { [weak self] in
+            if self?.webView?.url != nil {
+                self?.webView?.reload()
+            }
+            self?.itemScheduler?.start()
+        }
+    }
+
+    public func pauseTimers() {
+        DispatchQueue.main.async { [weak self] in
+            self?.itemScheduler?.stop()
+        }
+    }
+
+    public func resumeTimers() {
+        DispatchQueue.main.async { [weak self] in
+            self?.itemScheduler?.start()
+        }
+    }
+
     // MARK: - WKNavigationDelegate (0x05d8a8..0x05e2d4) [M]
+
+    public func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        if isCookieFeatureEnabled() {
+            savePersistedCookies()
+        }
+    }
 
     public func webView(
         _ webView: WKWebView,

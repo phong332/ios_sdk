@@ -285,14 +285,64 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
             print("WebStorage get id:\(id) key:\(key) def:\(defVal) result:\(val)")
             sendValueToJS(id: id, value: val)
 
-        case "addTimeout":
+        case "addTimeout", "addTimout":
+            // sub_055c40 (0x055c40..0x055f08): expiring counter using .timeout & .timeout.start [M]
             let key = "\(param["key1"] ?? param["key"] ?? "default")"
             let timeout = Double("\(param["key2"] ?? param["timeout"] ?? 86400)") ?? 86400
-            let nextCount = defaults.integer(forKey: "ws.storage.\(key).count") + 1
-            defaults.set(nextCount, forKey: "ws.storage.\(key).count")
-            defaults.set(timeout, forKey: "ws.storage.\(key).timeout")
-            defaults.set(Date().timeIntervalSince1970, forKey: "ws.storage.\(key).timeout.start")
+            let countKey = "ws.storage.\(key).timeout.count"
+            let timeoutKey = "ws.storage.\(key).timeout"
+            let startKey = "ws.storage.\(key).timeout.start"
+            let now = Date().timeIntervalSince1970
+            let prevStart = defaults.double(forKey: startKey)
+            let nextCount: Int
+            if prevStart > 0 && (now - prevStart) < timeout {
+                nextCount = defaults.integer(forKey: countKey) + 1
+            } else {
+                nextCount = 1
+                defaults.set(now, forKey: startKey)
+            }
+            defaults.set(nextCount, forKey: countKey)
+            defaults.set(timeout, forKey: timeoutKey)
             print("WebStorage addTimeout key:\(key) count:\(nextCount) timeout:\(timeout)")
+
+        case "countTimeout":
+            // sub_055f0c (0x055f0c..0x056254): checks expiry, removes 3 keys if expired, returns count via sendValueToJS [M]
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
+            let key = "\(param["key2"] ?? param["key"] ?? id)"
+            let countKey = "ws.storage.\(key).timeout.count"
+            let timeoutKey = "ws.storage.\(key).timeout"
+            let startKey = "ws.storage.\(key).timeout.start"
+            let now = Date().timeIntervalSince1970
+            let startTs = defaults.double(forKey: startKey)
+            let timeout = defaults.double(forKey: timeoutKey)
+            let currentCount: Int
+            if startTs > 0 && timeout > 0 && (now - startTs) >= timeout {
+                defaults.removeObject(forKey: countKey)
+                defaults.removeObject(forKey: timeoutKey)
+                defaults.removeObject(forKey: startKey)
+                currentCount = 0
+            } else {
+                currentCount = defaults.integer(forKey: countKey)
+            }
+            print("WebStorage countTimeout id:\(id) key:\(key) count:\(currentCount)")
+            sendValueToJS(id: id, value: "\(currentCount)")
+
+        case "count":
+            // 0x051f78..0x051ff8: increments persistent integer counter [M]
+            let key = "\(param["key1"] ?? param["key"] ?? "default")"
+            let storeKey = "ws.storage.count.\(key)"
+            let nextVal = defaults.integer(forKey: storeKey) + 1
+            defaults.set(nextVal, forKey: storeKey)
+            print("WebStorage count key:\(key) -> \(nextVal)")
+
+        case "totalCount":
+            // sub_056258 (0x056258..0x056358): reads persistent integer counter & replies to JS [M]
+            let id = "\(param["key1"] ?? param["id"] ?? "")"
+            let key = "\(param["key2"] ?? param["key"] ?? id)"
+            let storeKey = "ws.storage.count.\(key)"
+            let total = defaults.integer(forKey: storeKey)
+            print("WebStorage totalCount id:\(id) key:\(key) -> \(total)")
+            sendValueToJS(id: id, value: "\(total)")
 
         case "density":
             let id = "\(param["key1"] ?? param["id"] ?? "")"
@@ -327,6 +377,24 @@ public final class HomeWebViewBridgeHandler: WebBridgeDelegate {
             let str = "\(raw)".lowercased()
             let enabled = (str == "1" || str == "true")
             router?.setImageBlocking(enabled: !enabled)
+        case "webPause":
+            // 0x052e98..0x052ef8: stopLoading + pause scheduler [M]
+            router?.pauseWebContent()
+        case "webResume":
+            // 0x052f14..0x052f60: sub_05cf08 resume webView + scheduler [M]
+            router?.resumeWebContent()
+        case "webPauseTimers":
+            router?.pauseTimers()
+        case "webResumeTimers":
+            router?.resumeTimers()
+        case "handleUrl":
+            // 0x052fb4..0x0530bc: persists URL to UserDefaults & forwards attribution [M]
+            let urlStr = "\(param["key1"] ?? param["url"] ?? "")"
+            if !urlStr.isEmpty {
+                UserDefaults.standard.set(urlStr, forKey: "ws.controller.lastHandledUrl")
+                SKYSDKWebManager.shared.setAttribution(urlString: urlStr)
+            }
+            print("WebController handleUrl: \(urlStr)")
         case "timeout":
             let delayMs = Double("\(param["key1"] ?? 0)") ?? 0
             let js = "\(param["key2"] ?? "")"
